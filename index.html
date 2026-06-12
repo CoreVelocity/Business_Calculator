@@ -232,8 +232,8 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 
     <div class="section-label">Investment term</div>
     <div class="seg" role="group" aria-label="Investment term">
-      <button id="seg3">3 years</button>
-      <button id="seg5" class="active">5 years</button>
+      <button id="seg3" class="active">3 years</button>
+      <button id="seg5">5 years</button>
     </div>
     <div class="hint" style="padding:4px 20px 0">Term sets equipment pricing, ROI horizon and the projection window.</div>
 
@@ -249,11 +249,11 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
     </div>
 
     <div class="section-label">Equipment pricing (editable)</div>
-    <div id="price5">
+    <div id="price5" style="display:none">
       <div class="field"><label for="xp1price"><span class="lt">XP1 CAPEX — 5 yr / unit</span></label><input type="number" id="xp1price" min="0" step="1000" value="412377.72"></div>
       <div class="field"><label for="xs1price"><span class="lt">XS1 CAPEX — 5 yr / unit</span></label><input type="number" id="xs1price" min="0" step="1000" value="126296.82"></div>
     </div>
-    <div id="price3" style="display:none">
+    <div id="price3">
       <div class="field"><label for="xp1price3"><span class="lt">XP1 CAPEX — 3 yr / unit</span></label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
       <div class="field"><label for="xs1price3"><span class="lt">XS1 CAPEX — 3 yr / unit</span></label><input type="number" id="xs1price3" min="0" step="1000" value="50625"></div>
     </div>
@@ -442,7 +442,7 @@ const VERTICALS = {
     overhead:'Operating overhead', overheadHint:'Share of session margin absorbed by rent allocation, utilities, marketing and membership servicing.',
     sub:'Model your gym\u2019s OxeFit investment against coached-session and premium-tier revenue — payback, NPV and IRR, live.',
     minPerSession:45,
-    defaults:{rev:350,clinics:1,therapists:3,patients:10,days:28,target:60000,staff:9000,insurance:25,xp1:1,xs1:2},
+    defaults:{rev:350,clinics:1,therapists:3,patients:10,days:28,target:60000,staff:5000,insurance:25,xp1:1,xs1:2},
     presets:{conservative:{rev:280,patients:7,days:26,insurance:35,rampOn:true,ramp:9},base:{rev:350,patients:10,days:28,insurance:25,rampOn:false,ramp:6},aggressive:{rev:450,patients:13,days:30,insurance:18,rampOn:false,ramp:3}}
   },
   hospital:{
@@ -471,7 +471,7 @@ const ids = ['rev','clinics','therapists','patients','days','target','staff','in
 const W_XP1 = 1750, W_XS1 = 900;     // watts per unit at 230V/50Hz
 const OXELEAD_PRICE = 15826;         // AED per license per year
 let lease = false;
-let term = 5;                        // 3 or 5 year investment term
+let term = 3;                        // 3 or 5 year investment term (default: 3)
 let scenA = null, scenB = null;
 
 function readInputs(){
@@ -880,7 +880,7 @@ $('currencyBtn').addEventListener('click',()=>{
 $('saveA').addEventListener('click',()=>{scenA=snapshot();renderAB();});
 $('saveB').addEventListener('click',()=>{scenB=snapshot();renderAB();});
 $('clearAB').addEventListener('click',()=>{scenA=null;scenB=null;renderAB();});
-$('resetBtn').addEventListener('click',()=>{loadDefaults();lease=false;term=5;$('segBuy').classList.add('active');$('segLease').classList.remove('active');$('leaseField').style.display='none';$('seg5').classList.add('active');$('seg3').classList.remove('active');$('price5').style.display='block';$('price3').style.display='none';render();});
+$('resetBtn').addEventListener('click',()=>{loadDefaults();lease=false;term=3;$('segBuy').classList.add('active');$('segLease').classList.remove('active');$('leaseField').style.display='none';$('seg3').classList.add('active');$('seg5').classList.remove('active');$('price3').style.display='block';$('price5').style.display='none';render();});
 window.addEventListener('resize',()=>render());
 
 applyVertical(); loadDefaults(); render();
