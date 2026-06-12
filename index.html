@@ -56,6 +56,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,3.2vw
 .section-label{font-family:var(--font-display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);padding:16px 20px 6px}
 .field{padding:9px 20px}
 .field label{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;font-weight:500;gap:8px}
+.field label .lt{flex:1;text-align:left;min-width:0}
 .field label .val{font-family:var(--font-display);font-weight:600;color:var(--accent-deep);font-size:.85rem;white-space:nowrap}
 .field input[type=range]{width:100%;margin-top:8px;accent-color:var(--accent);cursor:pointer}
 .field input[type=number],.field select{width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-display);font-size:.9rem;background:#FCFEFE}
@@ -184,49 +185,49 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 
     <div class="section-label">Revenue drivers</div>
     <div class="field">
-      <label for="rev">Avg revenue per <span data-t="session">session</span> <span class="val" id="rev-val"></span></label>
+      <label for="rev"><span class="lt">Avg revenue per <span data-t="session">session</span></span> <span class="val" id="rev-val"></span></label>
       <input type="range" id="rev" min="100" max="2000" step="25" value="500">
     </div>
     <div class="field">
-      <label for="clinics"><span data-t="units">Facilities</span> <span class="val" id="clinics-val"></span></label>
+      <label for="clinics"><span class="lt"><span data-t="units">Facilities</span></span> <span class="val" id="clinics-val"></span></label>
       <input type="range" id="clinics" min="1" max="20" step="1" value="1">
     </div>
     <div class="field">
-      <label for="therapists"><span data-t="staffPlural">Staff</span> across all <span data-t="unitsLower">facilities</span> <span class="val" id="therapists-val"></span></label>
+      <label for="therapists"><span class="lt"><span data-t="staffPlural">Staff</span> across all <span data-t="unitsLower">facilities</span></span> <span class="val" id="therapists-val"></span></label>
       <input type="range" id="therapists" min="1" max="60" step="1" value="1">
     </div>
     <div class="field">
-      <label for="patients"><span data-t="clientPlural">Clients</span> / day per <span data-t="staff">staff member</span> <span class="val" id="patients-val"></span></label>
+      <label for="patients"><span class="lt"><span data-t="clientPlural">Clients</span> / day per <span data-t="staff">staff member</span></span> <span class="val" id="patients-val"></span></label>
       <input type="range" id="patients" min="1" max="60" step="1" value="10">
       <div class="hint" id="capacityHint"></div>
     </div>
     <div class="field">
-      <label for="days">Working days / month <span class="val" id="days-val"></span></label>
+      <label for="days"><span class="lt">Working days / month</span> <span class="val" id="days-val"></span></label>
       <input type="range" id="days" min="10" max="30" step="1" value="26">
     </div>
     <div class="warn-box" id="capacityWarn">⚠ <b>Capacity check:</b> this load implies <span id="hoursNeeded"></span> session-hours per <span data-t="staff">staff member</span> per day — consider lowering it for a defensible projection.</div>
 
     <div class="section-label">Cost & investment</div>
     <div class="field">
-      <label for="target">Target profit / month <span class="val" id="target-val"></span></label>
+      <label for="target"><span class="lt">Target profit / month</span> <span class="val" id="target-val"></span></label>
       <input type="number" id="target" min="0" step="5000" value="50000">
     </div>
     <div class="field">
-      <label for="staff">Staffing & <span data-t="unitLower">facility</span> cost / <span data-t="staff">staff member</span> / month</label>
+      <label for="staff"><span class="lt">Staffing &amp; <span data-t="unitLower">facility</span> cost per <span data-t="staff">staff member</span> / month</span></label>
       <input type="number" id="staff" min="0" step="500" value="12000">
     </div>
     <div class="field">
-      <label for="insurance"><span data-t="overhead">Overhead</span> coverage <span class="val" id="insurance-val"></span></label>
+      <label for="insurance"><span class="lt"><span data-t="overhead">Overhead</span> coverage</span> <span class="val" id="insurance-val"></span></label>
       <input type="range" id="insurance" min="0" max="80" step="5" value="50">
       <div class="hint" id="overheadHint"></div>
     </div>
     <div class="field">
-      <label for="xp1">XP1 units per <span data-t="unitLower">facility</span> <span class="val" id="xp1-val"></span></label>
+      <label for="xp1"><span class="lt">XP1 units per <span data-t="unitLower">facility</span></span> <span class="val" id="xp1-val"></span></label>
       <input type="range" id="xp1" min="0" max="5" step="1" value="1">
     </div>
     <div class="field">
-      <label for="xs1">XS1 units per <span data-t="unitLower">facility</span> <span class="val" id="xs1-val"></span></label>
-      <input type="range" id="xs1" min="0" max="5" step="1" value="1">
+      <label for="xs1"><span class="lt">XS1 units per <span data-t="unitLower">facility</span></span> <span class="val" id="xs1-val"></span></label>
+      <input type="range" id="xs1" min="0" max="20" step="1" value="1">
     </div>
 
     <div class="section-label">Investment term</div>
@@ -242,31 +243,42 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <button id="segLease">Lease / subscription</button>
     </div>
     <div class="field" id="leaseField" style="display:none">
-      <label for="leasepm">Lease cost / month / equipped <span data-t="unitLower">facility</span></label>
+      <label for="leasepm"><span class="lt">Lease cost / month / equipped <span data-t="unitLower">facility</span></span></label>
       <input type="number" id="leasepm" min="0" step="500" value="11000">
       <div class="hint">All XP1 + XS1 units in one facility, bundled monthly.</div>
     </div>
 
     <div class="section-label">Equipment pricing (editable)</div>
     <div id="price5">
-      <div class="field"><label for="xp1price">XP1 CAPEX — 5 yr / unit</label><input type="number" id="xp1price" min="0" step="1000" value="412377.72"></div>
-      <div class="field"><label for="xs1price">XS1 CAPEX — 5 yr / unit</label><input type="number" id="xs1price" min="0" step="1000" value="126296.82"></div>
+      <div class="field"><label for="xp1price"><span class="lt">XP1 CAPEX — 5 yr / unit</span></label><input type="number" id="xp1price" min="0" step="1000" value="412377.72"></div>
+      <div class="field"><label for="xs1price"><span class="lt">XS1 CAPEX — 5 yr / unit</span></label><input type="number" id="xs1price" min="0" step="1000" value="126296.82"></div>
     </div>
     <div id="price3" style="display:none">
-      <div class="field"><label for="xp1price3">XP1 CAPEX — 3 yr / unit</label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
-      <div class="field"><label for="xs1price3">XS1 CAPEX — 3 yr / unit</label><input type="number" id="xs1price3" min="0" step="1000" value="60000"></div>
+      <div class="field"><label for="xp1price3"><span class="lt">XP1 CAPEX — 3 yr / unit</span></label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
+      <div class="field"><label for="xs1price3"><span class="lt">XS1 CAPEX — 3 yr / unit</span></label><input type="number" id="xs1price3" min="0" step="1000" value="50625"></div>
     </div>
-    <div class="field"><label for="opexsub">OPEX — subscription & warranty / yr / <span data-t="unitLower">facility</span></label><input type="number" id="opexsub" min="0" step="500" value="0"></div>
+    <div class="field"><label for="opexsub"><span class="lt">OPEX — subscription &amp; warranty / yr / <span data-t="unitLower">facility</span></span></label><input type="number" id="opexsub" min="0" step="500" value="0"></div>
 
-    <div class="section-label">Finance & realism</div>
-    <div class="field">
-      <label for="discount">Discount rate (for NPV / IRR) <span class="val" id="discount-val"></span></label>
-      <input type="range" id="discount" min="0" max="20" step="0.5" value="8">
+    <div class="section-label">Power consumption</div>
+    <div class="toggle-row"><input type="checkbox" id="powerToggle" checked><label for="powerToggle">Include electricity cost (auto-calculated from XP1/XS1 load)</label></div>
+    <div id="powerFields">
+      <div class="field">
+        <label for="tariff"><span class="lt">Electricity tariff / kWh</span> <span class="val" id="tariff-val"></span></label>
+        <input type="number" id="tariff" min="0" step="0.01" value="0.45">
+        <div class="hint">DEWA commercial rates incl. fuel surcharge are typically ~0.38–0.50 AED/kWh.</div>
+      </div>
+      <div class="field">
+        <label for="ophours"><span class="lt">Equipment operating hours / day</span> <span class="val" id="ophours-val"></span></label>
+        <input type="range" id="ophours" min="2" max="16" step="1" value="10">
+      </div>
+      <div class="hint" style="padding:0 20px 6px">Load basis: XP1 ~1,750 W and XS1 ~900 W per unit at 230V/50Hz.</div>
     </div>
-    <div class="toggle-row"><input type="checkbox" id="oxelead"><label for="oxelead">Include OxeLead license cost (2,500 / yr per 2,500 sessions)</label></div>
+
+    <div class="section-label">Realism options</div>
+    <div class="toggle-row"><input type="checkbox" id="oxelead"><label for="oxelead">Include OxeLead license cost (AED 15,826 / yr per license)</label></div>
     <div class="toggle-row"><input type="checkbox" id="rampToggle"><label for="rampToggle">Apply utilization ramp-up</label></div>
     <div class="field" id="rampField" style="display:none">
-      <label for="ramp">Months to full utilization <span class="val" id="ramp-val"></span></label>
+      <label for="ramp"><span class="lt">Months to full utilization</span> <span class="val" id="ramp-val"></span></label>
       <input type="range" id="ramp" min="1" max="18" step="1" value="6">
     </div>
 
@@ -276,13 +288,16 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <div class="derived-row"><span><span data-t="sessionCap">Sessions</span> / month</span><b id="d-month"></b></div>
       <div class="derived-row"><span><span data-t="sessionCap">Sessions</span> / year</span><b id="d-year"></b></div>
       <div class="derived-row"><span>OxeLead licenses needed</span><b id="d-lic"></b></div>
+      <div class="derived-row"><span>Connected power load</span><b id="d-kw"></b></div>
+      <div class="derived-row"><span>Electricity cost / month</span><b id="d-energy"></b></div>
     </div>
   </aside>
 
   <!-- ============ RESULTS (gated) ============ -->
   <main class="gate-wrap">
 
-    <div class="gate" id="gate">
+    <!-- Lead gate temporarily disabled: to re-enable, remove style="display:none" below and change <div id="results"> back to class="gate-blur" -->
+    <div class="gate" id="gate" style="display:none">
       <div class="gate-card">
         <h2>See your full ROI projection</h2>
         <p>Enter your details to unlock results, charts and the 5-year investment model. A copy of your inputs is shared with the Core Velocity team so we can follow up with tailored pricing.</p>
@@ -302,7 +317,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       </div>
     </div>
 
-    <div id="results" class="gate-blur" aria-live="polite">
+    <div id="results" aria-live="polite">
 
       <div class="scenario-bar">
         <button class="btn btn-line" id="saveA">Save as Scenario A</button>
@@ -315,7 +330,6 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
         <div class="kpi gold"><div class="kpi-label">1-Year ROI</div><div class="kpi-value" id="k-roi1"></div><div class="kpi-sub">(Net profit − investment) / investment</div></div>
         <div class="kpi gold"><div class="kpi-label" id="k-roiT-label">5-Year ROI</div><div class="kpi-value" id="k-roi5"></div><div class="kpi-sub">Across equipment life</div></div>
         <div class="kpi"><div class="kpi-label">Breakeven</div><div class="kpi-value" id="k-be"></div><div class="kpi-sub" id="k-be-sub"></div></div>
-        <div class="kpi"><div class="kpi-label">NPV (5 yr)</div><div class="kpi-value" id="k-npv"></div><div class="kpi-sub" id="k-npv-sub"></div></div>
         <div class="kpi"><div class="kpi-label">IRR (annual)</div><div class="kpi-value" id="k-irr"></div><div class="kpi-sub">Internal rate of return</div></div>
         <div class="kpi ink"><div class="kpi-label">First-month net profit</div><div class="kpi-value" id="k-m1"></div><div class="kpi-sub" id="k-m1-sub"></div><span class="badge" id="k-m1-badge"></span></div>
       </div>
@@ -367,9 +381,26 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <section class="table-card">
         <h2>Investment summary</h2>
         <table>
-          <thead><tr><th>Item</th><th>CAPEX — 5 yr</th><th>OPEX — 5 yr</th></tr></thead>
+          <thead><tr><th>Item</th><th>CAPEX — <span class="termY">5</span> yr</th><th>OPEX — <span class="termY">5</span> yr</th></tr></thead>
           <tbody id="invBody"></tbody>
         </table>
+      </section>
+
+      <section class="table-card">
+        <h2>Site, power & connectivity requirements</h2>
+        <p class="card-sub">For your facilities team — based on your selected equipment quantities.</p>
+        <table>
+          <thead><tr><th>Requirement</th><th>XP1</th><th>XS1</th></tr></thead>
+          <tbody id="reqBody"></tbody>
+        </table>
+        <div class="derived-strip" style="margin:16px 0 0">
+          <h3>Wi-Fi & network — important notes</h3>
+          <div style="font-size:.78rem;line-height:1.65">
+            <b>XS1:</b> operates best on an <b>802.11ac (5 GHz, WPA2)</b> Wi-Fi network with a minimum of <b>15 Mbps download</b> and <b>5 Mbps upload</b> per unit's network.<br>
+            <b>XP1:</b> requires wired <b>Ethernet connectivity (Cat6 cable)</b> — plan a network drop at each XP1 location.<br>
+            <b>Power:</b> all units require <b>230V / 50Hz</b> supply. Discuss dedicated circuits with your electrician based on the total load shown below.
+          </div>
+        </div>
       </section>
 
     </div>
@@ -436,7 +467,9 @@ const money = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt(Math.round(
 const money2 = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt2(conv(n)) : '—';
 
 /* ================= STATE ================= */
-const ids = ['rev','clinics','therapists','patients','days','target','staff','insurance','xp1','xs1','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','discount','ramp'];
+const ids = ['rev','clinics','therapists','patients','days','target','staff','insurance','xp1','xs1','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','tariff','ophours','ramp'];
+const W_XP1 = 1750, W_XS1 = 900;     // watts per unit at 230V/50Hz
+const OXELEAD_PRICE = 15826;         // AED per license per year
 let lease = false;
 let term = 5;                        // 3 or 5 year investment term
 let scenA = null, scenB = null;
@@ -446,6 +479,7 @@ function readInputs(){
   ids.forEach(id => v[id] = parseFloat($(id).value) || 0);
   v.oxelead = $('oxelead').checked;
   v.rampOn  = $('rampToggle').checked;
+  v.power   = $('powerToggle').checked;
   v.lease   = lease;
   v.term    = term;
   v.vertical = vertical;
@@ -493,7 +527,12 @@ function calc(v, forceLease){
   c.costSession= c.sessMonth ? c.costMonth/c.sessMonth : 0;
   c.marginMonth= c.revMonth - c.costMonth;
   c.marginSession = c.revSession - c.costSession;
-  c.oxeleadYear = v.oxelead ? c.licenses*2500 : 0;
+  c.oxeleadYear = v.oxelead ? c.licenses*OXELEAD_PRICE : 0;
+
+  // power consumption — auto from unit counts
+  c.loadKW = (v.xp1*W_XP1 + v.xs1*W_XS1) * v.clinics / 1000;
+  c.energyMonth = v.power ? c.loadKW * v.ophours * v.days * v.tariff : 0;
+  c.energyYear  = c.energyMonth * 12;
 
   // investment — term-specific unit pricing
   const xp1Unit = T===3 ? v.xp1price3 : v.xp1price;
@@ -506,19 +545,19 @@ function calc(v, forceLease){
   c.opexSubYear = v.opexsub * v.clinics;
 
   // annual net profit at steady state
-  c.netProfitYear = (c.revMonth*12) - (c.costMonth*12) - (c.marginMonth*insur*12) - c.opexSubYear - c.oxeleadYear - c.leaseYear;
+  c.netProfitYear = (c.revMonth*12) - (c.costMonth*12) - (c.marginMonth*insur*12) - c.opexSubYear - c.oxeleadYear - c.leaseYear - c.energyYear;
   c.netProfitMonth = c.netProfitYear/12;
 
-  // year-1 (with ramp): revenue & overhead scale with utilization; staff/lease/sub fixed
+  // year-1 (with ramp): revenue, overhead & energy scale with utilization; staff/lease/sub fixed
   c.revYear1 = c.revMonth*12*y1Factor;
-  c.netProfitYear1 = (c.revMonth*12*y1Factor) - (c.costMonth*12) - (c.marginMonth*insur*12*y1Factor) - c.opexSubYear - c.oxeleadYear - c.leaseYear;
+  c.netProfitYear1 = (c.revMonth*12*y1Factor) - (c.costMonth*12) - (c.marginMonth*insur*12*y1Factor) - c.opexSubYear - c.oxeleadYear - c.leaseYear - (c.energyYear*y1Factor);
 
   // monthly cash flow series (t=0 capex outflow, then MONTHS months)
   const cash = [-c.capex];
   let cum = 0; c.cumSeries=[]; c.beMonth = NaN;
   for(let m=0;m<MONTHS;m++){
     const f = mf[m];
-    const net = (c.revMonth*f) - c.costMonth - (c.marginMonth*insur*f) - (c.opexSubYear/12) - (c.oxeleadYear/12) - c.leaseMonth;
+    const net = (c.revMonth*f) - c.costMonth - (c.marginMonth*insur*f) - (c.opexSubYear/12) - (c.oxeleadYear/12) - c.leaseMonth - (c.energyMonth*f);
     cash.push(net);
     cum += net;
     c.cumSeries.push(cum);
@@ -530,14 +569,12 @@ function calc(v, forceLease){
   c.roi1 = c.capex ? (c.netProfitYear - c.capex)/c.capex : NaN;
   c.roiT = c.capex ? ((c.netProfitYear*T) - c.capex)/c.capex : NaN;
   c.breakevenMonths = (c.capex>0 && c.netProfitYear>0) ? c.capex/c.netProfitYear*12 : NaN;
-  const rM = Math.pow(1+v.discount/100, 1/12)-1;
-  c.npv = npv(rM, cash);
   const irrM = c.capex>0 ? irrMonthly(cash) : NaN;
   c.irr = isFinite(irrM) ? Math.pow(1+irrM,12)-1 : NaN;
 
   // first month (Excel D45 logic: rev − staff − overhead − annual capex share; lease replaces capex share)
   const f1 = mf[0];
-  c.firstMonth = (c.revMonth*f1) - c.costMonth - (c.marginMonth*insur*f1) - (c.capex/T) - c.leaseMonth - (c.opexSubYear/12) - (c.oxeleadYear/12);
+  c.firstMonth = (c.revMonth*f1) - c.costMonth - (c.marginMonth*insur*f1) - (c.capex/T) - c.leaseMonth - (c.opexSubYear/12) - (c.oxeleadYear/12) - (c.energyMonth*f1);
 
   // term totals
   c.opexStaff5 = c.costMonth*12*T;
@@ -545,7 +582,8 @@ function calc(v, forceLease){
   c.opexSub5 = c.opexSubYear*T;
   c.opexLease5 = c.leaseYear*T;
   c.opexOxe5 = c.oxeleadYear*T;
-  c.opex5 = c.opexStaff5+c.opexInsur5+c.opexSub5+c.opexLease5+c.opexOxe5;
+  c.opexEnergy5 = c.energyYear*T;
+  c.opex5 = c.opexStaff5+c.opexInsur5+c.opexSub5+c.opexLease5+c.opexOxe5+c.opexEnergy5;
   return c;
 }
 
@@ -588,7 +626,8 @@ function render(){
   $('days-val').textContent = v.days+' days';
   $('insurance-val').textContent = v.insurance+'%';
   $('xp1-val').textContent = v.xp1; $('xs1-val').textContent = v.xs1;
-  $('discount-val').textContent = v.discount.toFixed(1)+'%';
+  $('tariff-val').textContent = money2(v.tariff)+'/kWh';
+  $('ophours-val').textContent = v.ophours+' hrs';
   $('ramp-val').textContent = v.ramp+' months';
   $('target-val').textContent = money(v.target);
 
@@ -600,6 +639,8 @@ function render(){
   $('d-month').textContent = fmt(c.sessMonth);
   $('d-year').textContent = fmt(c.sessYear);
   $('d-lic').textContent = c.licenses + (v.oxelead?' (cost included)':' (cost not charged)');
+  $('d-kw').textContent = fmt2(c.loadKW)+' kW';
+  $('d-energy').textContent = v.power ? money(c.energyMonth) : 'excluded';
 
   // KPIs
   $('k-roiT-label').textContent = c.term+'-Year ROI';
@@ -608,8 +649,6 @@ function render(){
   const be = v.rampOn && isFinite(c.beMonth) ? c.beMonth : c.breakevenMonths;
   $('k-be').textContent = v.lease ? 'Month 1' : (isFinite(be)? fmt2(be)+' mo' : 'No payback');
   $('k-be-sub').textContent = v.lease ? 'No upfront investment to recover' : 'Investment ÷ annual net profit × 12';
-  $('k-npv').textContent = money(c.npv);
-  $('k-npv-sub').textContent = 'Over '+c.term+' yrs, discounted at '+v.discount.toFixed(1)+'% / yr';
   $('k-irr').textContent = v.lease ? '∞ (no outlay)' : (isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—');
   $('k-m1').textContent = money(c.firstMonth);
   $('k-m1-sub').textContent = 'Target: '+money(v.target)+' / month';
@@ -641,8 +680,9 @@ function render(){
     [V.overhead+' ('+v.insurance+'%)', -(c.marginSession*insur), -(c.marginMonth*insur), -(c.marginMonth*insur*12*c.y1Factor)],
   ];
   if(v.lease) rows.push(['Equipment lease', -(c.sessMonth?c.leaseMonth/c.sessMonth:0), -c.leaseMonth, -c.leaseYear]);
+  if(v.power && c.energyMonth) rows.push(['Electricity ('+fmt2(c.loadKW)+' kW load, '+v.ophours+' hrs/day)', -(c.sessMonth?c.energyMonth/c.sessMonth:0), -c.energyMonth, -(c.energyYear*c.y1Factor)]);
   if(v.opexsub) rows.push(['Subscription & warranty', -(c.sessMonth?(c.opexSubYear/12)/c.sessMonth:0), -c.opexSubYear/12, -c.opexSubYear]);
-  if(v.oxelead) rows.push(['OxeLead licenses ('+c.licenses+' × 2,500)', -(c.sessYear?c.oxeleadYear/c.sessYear:0), -c.oxeleadYear/12, -c.oxeleadYear]);
+  if(v.oxelead) rows.push(['OxeLead licenses ('+c.licenses+' × AED 15,826)', -(c.sessYear?c.oxeleadYear/c.sessYear:0), -c.oxeleadYear/12, -c.oxeleadYear]);
   let html = rows.map(r=>{
     const cells = r.slice(1).map(x=>`<td class="${x<0?'neg':''}">${x<0?'('+ (Math.abs(conv(x))<100?fmt2(Math.abs(x)):fmt(Math.abs(x))).replace('AED ','') +')':(Math.abs(conv(x))<100?money2(x):money(x))}</td>`).join('');
     return `<tr><td>${r[0]}</td>${cells}</tr>`;
@@ -662,10 +702,25 @@ function render(){
   inv.push(['Subscription & warranty ('+yrLbl+')', 0, c.opexSub5]);
   inv.push(['Assigned '+V.staffPlural.toLowerCase()+' ('+yrLbl+')', 0, c.opexStaff5]);
   inv.push([V.overhead+' ('+yrLbl+')', 0, c.opexInsur5]);
+  if(v.power && c.opexEnergy5) inv.push(['Electricity ('+yrLbl+')', 0, c.opexEnergy5]);
   if(v.oxelead) inv.push(['OxeLead licenses ('+yrLbl+')', 0, c.opexOxe5]);
   let ih = inv.map(r=>`<tr><td>${r[0]}</td><td>${r[1]?money(r[1]):'—'}</td><td>${r[2]?money(r[2]):'—'}</td></tr>`).join('');
   ih += `<tr class="total"><td>Total CAPEX + OPEX (${yrLbl})</td><td>${money(v.lease?0:c.capex)}</td><td>${money(c.opex5)}</td></tr>`;
   $('invBody').innerHTML = ih;
+  document.querySelectorAll('.termY').forEach(el=>el.textContent=c.term);
+
+  // site, power & connectivity requirements
+  const nXP1 = v.xp1*v.clinics, nXS1 = v.xs1*v.clinics;
+  const req = [
+    ['Units selected', nXP1+' unit(s)', nXS1+' unit(s)'],
+    ['Footprint per unit', '92" × 70" (2337 × 1778 mm)', '45.5" W × 80" D × 81.5" H (1156 × 2032 × 2070 mm), deck unfolded'],
+    ['Folded footprint', '—', '45.5" W × 21.5" D (deck folded — saves floor space when not in use)'],
+    ['Power per unit', '~1,750 W at 230V / 50Hz', '~900 W at 230V / 50Hz'],
+    ['Total power required', fmt(nXP1*W_XP1)+' W ('+fmt2(nXP1*W_XP1/1000)+' kW)', fmt(nXS1*W_XS1)+' W ('+fmt2(nXS1*W_XS1/1000)+' kW)'],
+    ['Connectivity', 'Wired Ethernet — Cat6 cable required', '802.11ac (5 GHz, WPA2) Wi-Fi · min 15 Mbps down / 5 Mbps up'],
+  ];
+  $('reqBody').innerHTML = req.map(r=>`<tr><td>${r[0]}</td><td style="text-align:left">${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join('')
+    + `<tr class="total"><td>Combined connected load</td><td colspan="2" style="text-align:left">${fmt2(c.loadKW)} kW across ${v.clinics} ${V.units.toLowerCase()} — 230V / 50Hz supply</td></tr>`;
 
   // buy vs lease comparison (always computed both ways)
   const cb = calc(v,false), cl = calc(v,true);
@@ -677,7 +732,6 @@ function render(){
     ['Annual net profit (steady state)', money(cb.netProfitYear), money(cl.netProfitYear)],
     ['Breakeven', isFinite(beB)?fmt2(beB)+' mo':'—', 'Month 1'],
     [c.term+'-yr cumulative net (after investment)', money(cb.cumSeries[last]-cb.capex), money(cl.cumSeries[last])],
-    ['NPV @ '+v.discount.toFixed(1)+'%', money(cb.npv), money(cl.npv)],
   ];
   $('colBuy').innerHTML = 'Purchase (CAPEX)';
   $('colLease').innerHTML = 'Lease / subscription';
@@ -699,14 +753,15 @@ function snapshot(){
     np:money(c.netProfitYear), inv:v.lease?'Lease '+money(v.leasepm*v.clinics)+'/mo':money(c.capex),
     roi1:v.lease?'n/a':(isFinite(c.roi1)?(c.roi1*100).toFixed(0)+'%':'—'),
     be:v.lease?'Month 1':(isFinite(be)?fmt2(be)+' mo':'—'),
-    npv:money(c.npv), irr:v.lease?'∞':(isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—'),
+    irr:v.lease?'∞':(isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—'),
+    energy:money(c.energyYear)+' / yr',
     net5:money(c.cumSeries[last]-c.capex)
   };
 }
 function renderAB(){
   if(!scenA && !scenB){ $('abCard').style.display='none'; $('clearAB').style.display='none'; return; }
   $('abCard').style.display='block'; $('clearAB').style.display='inline-block';
-  const rows = [['Setup','desc'],['Revenue / session','rev'],['Sessions / year','sess'],['Annual net profit','np'],['Investment','inv'],['1-yr ROI','roi1'],['Breakeven','be'],['NPV','npv'],['IRR','irr'],['End-of-term net position','net5']];
+  const rows = [['Setup','desc'],['Revenue / session','rev'],['Sessions / year','sess'],['Annual net profit','np'],['Investment','inv'],['1-yr ROI','roi1'],['Breakeven','be'],['IRR','irr'],['Electricity cost','energy'],['End-of-term net position','net5']];
   $('abBody').innerHTML = rows.map(([label,k])=>
     `<tr><td>${label}</td><td>${scenA?scenA[k]:'<i>not saved</i>'}</td><td>${scenB?scenB[k]:'<i>not saved</i>'}</td></tr>`).join('');
 }
@@ -791,6 +846,7 @@ $('leadForm').addEventListener('submit', async function(e){
 /* ================= EVENTS ================= */
 ids.forEach(id=>$(id).addEventListener('input',()=>{clearChips();render();}));
 $('oxelead').addEventListener('change',render);
+$('powerToggle').addEventListener('change',()=>{$('powerFields').style.display=$('powerToggle').checked?'block':'none';render();});
 $('rampToggle').addEventListener('change',()=>{$('rampField').style.display=$('rampToggle').checked?'block':'none';render();});
 function clearChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));}
 document.querySelectorAll('.chip').forEach(chip=>{
