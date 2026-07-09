@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,12 +134,29 @@ tr.profit td{color:var(--accent-deep);font-weight:600}
 
 footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color:var(--muted)}
 
+/* ---------- print report design ---------- */
+.print-summary{display:none}
 @media print{
-  header .header-actions,.presets,.field input[type=range],.scenario-bar{display:none}
+  @page{size:A4;margin:12mm}
   body{background:#fff}
-  .wrap{grid-template-columns:1fr;padding:10px}
-  .inputs{position:static;max-height:none}
-  .panel,.kpi,.rail-card,.chart-card,.table-card{box-shadow:none;break-inside:avoid}
+  header{background:#fff!important;color:var(--ink);padding:0 0 6px;border-bottom:3px solid var(--accent)}
+  h1{color:var(--ink);font-size:1.4rem}
+  .header-sub{color:var(--muted)}
+  .brand-eyebrow{color:var(--accent-deep)}
+  .header-actions,.verticals,.inputs,.presets,.scenario-bar,.gate{display:none!important}
+  .wrap{display:block;padding:14px 0 0;max-width:none}
+  .print-summary{display:block;background:#F0F7F6;border:1px solid #BFDCD7;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.78rem;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-summary b{font-family:var(--font-display)}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi,.rail-card,.chart-card,.table-card{box-shadow:none;break-inside:avoid;page-break-inside:avoid;border:1px solid #CBD5DB}
+  .kpi::before,.rail-track,.badge,.dot,tr.total td,tr.profit td,.derived-strip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kpi-value{font-size:1.3rem}
+  canvas{height:250px}
+  table{min-width:0;font-size:.74rem}
+  td,th{padding:6px 8px}
+  .table-card,.chart-card,.rail-card{padding:16px 18px;margin-bottom:14px}
+  footer{padding:8px 0;border-top:1px solid var(--line)}
+  a{text-decoration:none;color:inherit}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -319,6 +337,8 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 
     <div id="results" aria-live="polite">
 
+      <div class="print-summary" id="printSummary"></div>
+
       <div class="scenario-bar">
         <button class="btn btn-line" id="saveA">Save as Scenario A</button>
         <button class="btn btn-line" id="saveB">Save as Scenario B</button>
@@ -458,13 +478,18 @@ const VERTICALS = {
 let vertical = 'rehab';
 
 /* ================= CURRENCY ================= */
-const USD_RATE = 3.6725;            // AED per USD (peg)
+const USD_RATE = 3.67;              // AED per USD
+const MONEY_IDS = ['target','staff','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','tariff'];
 let currency = 'AED';
 const conv = n => currency==='USD' ? n/USD_RATE : n;
 const fmt  = n => isFinite(n) ? new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(n) : '—';
 const fmt2 = n => isFinite(n) ? new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(n) : '—';
 const money = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt(Math.round(conv(n))) : '—';
 const money2 = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt2(conv(n)) : '—';
+// write an AED value into a field, expressed in the active currency
+function setMoneyField(id, aedVal){
+  $(id).value = currency==='USD' ? +(aedVal/USD_RATE).toFixed(id==='tariff'?3:2) : aedVal;
+}
 
 /* ================= STATE ================= */
 const ids = ['rev','clinics','therapists','patients','days','target','staff','insurance','xp1','xs1','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','tariff','ophours','ramp'];
@@ -476,7 +501,11 @@ let scenA = null, scenB = null;
 
 function readInputs(){
   const v = {};
-  ids.forEach(id => v[id] = parseFloat($(id).value) || 0);
+  ids.forEach(id => {
+    let val = parseFloat($(id).value) || 0;
+    if(currency==='USD' && MONEY_IDS.includes(id)) val *= USD_RATE;   // canonical model is AED
+    v[id] = val;
+  });
   v.oxelead = $('oxelead').checked;
   v.rampOn  = $('rampToggle').checked;
   v.power   = $('powerToggle').checked;
@@ -607,7 +636,11 @@ function applyVertical(){
 
 function loadDefaults(){
   const V = VERTICALS[vertical];
-  Object.entries(V.defaults).forEach(([k,val])=>{ if($(k)) $(k).value = val; });
+  Object.entries(V.defaults).forEach(([k,val])=>{
+    if(!$(k)) return;
+    if(MONEY_IDS.includes(k)) setMoneyField(k, val);   // defaults are defined in AED
+    else $(k).value = val;
+  });
   $('oxelead').checked=false; $('rampToggle').checked=false; $('rampField').style.display='none';
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
   document.querySelector('[data-preset=base]').classList.add('active');
@@ -738,6 +771,14 @@ function render(){
   $('blBody').innerHTML = bl.map(r=>`<tr><td>${r[0]}</td><td class="${!v.lease?'better':''}">${r[1]}</td><td class="${v.lease?'better':''}">${r[2]}</td></tr>`).join('');
 
   renderAB();
+  // print-only assumptions summary
+  const today = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('printSummary').innerHTML =
+    `<b>ROI Projection — ${V.label}</b> · Prepared ${today} · Currency: ${currency} · ${c.term}-year ${v.lease?'lease':'purchase'} model<br>`+
+    `Assumptions: ${v.clinics} ${V.units.toLowerCase()} · ${v.therapists} ${V.staffPlural.toLowerCase()} · ${v.patients} ${V.clientPlural.toLowerCase()}/day · ${v.days} days/mo · `+
+    `${money(v.rev)}/session · ${V.overhead.toLowerCase()} ${v.insurance}% · staffing ${money(v.staff)}/${V.staff}/mo · `+
+    `${v.xp1*v.clinics}× XP1 + ${v.xs1*v.clinics}× XS1${v.power?' · electricity '+money2(v.tariff)+'/kWh, '+v.ophours+' hrs/day':''}${v.oxelead?' · OxeLead included':''}${v.rampOn?' · ramp-up '+v.ramp+' mo':''}`;
+
   drawChart(c, v);
 }
 
@@ -873,8 +914,17 @@ $('segLease').addEventListener('click',()=>{lease=true;$('segLease').classList.a
 $('seg3').addEventListener('click',()=>{term=3;$('seg3').classList.add('active');$('seg5').classList.remove('active');$('price3').style.display='block';$('price5').style.display='none';render();});
 $('seg5').addEventListener('click',()=>{term=5;$('seg5').classList.add('active');$('seg3').classList.remove('active');$('price5').style.display='block';$('price3').style.display='none';render();});
 $('currencyBtn').addEventListener('click',()=>{
+  // capture current field values as canonical AED before switching
+  const aedVals = {};
+  MONEY_IDS.forEach(id=>{
+    let val = parseFloat($(id).value) || 0;
+    if(currency==='USD') val *= USD_RATE;
+    aedVals[id] = val;
+  });
   currency = currency==='AED'?'USD':'AED';
   $('currencyBtn').textContent = currency==='AED'?'AED → USD':'USD → AED';
+  // rewrite fields (incl. CAPEX prices) in the newly selected currency
+  MONEY_IDS.forEach(id=>setMoneyField(id, aedVals[id]));
   render();
 });
 $('saveA').addEventListener('click',()=>{scenA=snapshot();renderAB();});
