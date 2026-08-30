@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,22 +13,23 @@
   --paper:#F6F9FA; --card:#FFFFFF;
   --accent:#0FA390; --accent-deep:#0B7D70;
   --gold:#D9A441; --danger:#D9534F; --ok:#1E9E62;
-  --line:#E2EAEC; --muted:#5B6B78;
+  --line:#E2EAEC; --muted:#5B6B78; --sunken:#EEF3F5;
   --radius:14px; --shadow:0 6px 24px rgba(13,27,42,.07);
   --font-display:'Space Grotesk',sans-serif;
   --font-body:'IBM Plex Sans',sans-serif;
+  --s1:#0FA390; --s2:#D9A441; --s3:#5B8DD9; --s4:#B0679E; --s5:#7BAE5E; --s6:#D97B5B; --s7:#8A7BC2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.5}
 
 header{background:linear-gradient(135deg,var(--ink) 0%,var(--ink-soft) 70%,#1C3A52 100%);color:#fff;padding:30px 28px 0}
-.header-inner{max-width:1280px;margin:0 auto}
+.header-inner{max-width:1320px;margin:0 auto}
 .header-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;padding-bottom:22px}
 .brand-eyebrow{font-family:var(--font-display);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,3.2vw,2.1rem);line-height:1.15}
-.header-sub{color:#A8BCCB;font-size:.9rem;margin-top:7px;max-width:600px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.15}
+.header-sub{color:#A8BCCB;font-size:.9rem;margin-top:7px;max-width:620px}
 .header-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{font-family:var(--font-display);font-weight:600;font-size:.84rem;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn{font-family:var(--font-display);font-weight:600;font-size:.84rem;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;transition:transform .12s}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .btn-accent{background:var(--accent);color:#fff}
@@ -36,37 +38,37 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,3.2vw
 .btn-ghost:hover{background:rgba(255,255,255,.18)}
 .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn-line:hover{border-color:var(--accent)}
-
-/* vertical tabs */
-.verticals{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:0}
+.verticals{display:flex;gap:6px;flex-wrap:wrap}
 .vtab{font-family:var(--font-display);font-weight:600;font-size:.82rem;color:#9FB4C4;background:transparent;border:none;border-bottom:3px solid transparent;padding:12px 18px 14px;cursor:pointer;transition:color .15s}
 .vtab:hover{color:#fff}
 .vtab.active{color:#fff;border-bottom-color:var(--accent)}
 .vtab .vicon{margin-right:7px}
 
-.wrap{max-width:1280px;margin:0 auto;padding:26px 28px 70px;display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
-@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 28px 70px;display:grid;grid-template-columns:430px 1fr;gap:26px;align-items:start}
+@media(max-width:1040px){.wrap{grid-template-columns:1fr}}
 
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .inputs{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}
-@media(max-width:1000px){.inputs{position:static;max-height:none}}
+@media(max-width:1040px){.inputs{position:static;max-height:none}}
 .panel-head{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 .panel-head h2{font-family:var(--font-display);font-size:1rem;font-weight:600}
 .panel-head p{font-size:.78rem;color:var(--muted);margin-top:3px}
 .section-label{font-family:var(--font-display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);padding:16px 20px 6px}
-.field{padding:9px 20px}
+.field{padding:8px 20px}
 .field label{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;font-weight:500;gap:8px}
 .field label .lt{flex:1;text-align:left;min-width:0}
 .field label .val{font-family:var(--font-display);font-weight:600;color:var(--accent-deep);font-size:.85rem;white-space:nowrap}
 .field input[type=range]{width:100%;margin-top:8px;accent-color:var(--accent);cursor:pointer}
-.field input[type=number],.field select{width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-display);font-size:.9rem;background:#FCFEFE}
-.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.field input[type=number]{width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-display);font-size:.9rem;background:#FCFEFE}
+.field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .hint{font-size:.7rem;color:var(--muted);margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:0 20px}
+.two-col .field{padding:8px 0}
 .derived-strip{margin:12px 16px 18px;background:#F0F7F6;border:1px dashed #BFDCD7;border-radius:10px;padding:12px 14px}
 .derived-strip h3{font-family:var(--font-display);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
 .derived-row{display:flex;justify-content:space-between;font-size:.78rem;padding:2px 0}
 .derived-row b{font-family:var(--font-display)}
-.toggle-row{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:.8rem}
+.toggle-row{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:.8rem}
 .toggle-row input{accent-color:var(--accent);width:17px;height:17px;cursor:pointer;flex-shrink:0}
 .presets{display:flex;gap:8px;padding:12px 20px 4px;flex-wrap:wrap}
 .chip{font-family:var(--font-display);font-size:.74rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:all .12s}
@@ -74,41 +76,63 @@ h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,3.2vw
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .warn-box{margin:10px 16px;background:#FDF3E7;border:1px solid #F0CE9A;border-radius:10px;padding:10px 14px;font-size:.75rem;color:#7A5410;display:none}
 .warn-box.show{display:block}
+.warn-box.bad{background:#FBE9E8;border-color:#E8B4B1;color:#8E2B27}
 .seg{display:flex;margin:8px 20px 4px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{flex:1;font-family:var(--font-display);font-weight:600;font-size:.78rem;padding:9px 6px;background:#fff;border:none;cursor:pointer;color:var(--muted)}
 .seg button.active{background:var(--ink);color:#fff}
 
+/* stream mix editor */
+.mixhead{display:grid;grid-template-columns:14px 1fr 74px 92px;gap:8px;align-items:center;padding:4px 20px 2px;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mixrow{display:grid;grid-template-columns:14px 1fr 74px 92px;gap:8px;align-items:center;padding:5px 20px}
+.mixrow span.mname{font-size:.76rem;line-height:1.25}
+.mixrow .sw{width:11px;height:11px;border-radius:3px}
+.mixrow input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-display);font-size:.82rem;background:#FCFEFE;width:100%}
+.mixrow input:focus-visible{outline:2px solid var(--accent)}
+
 /* results */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px 17px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
 .kpi.gold::before{background:var(--gold)}
 .kpi.ink::before{background:var(--ink)}
-.kpi-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.kpi-value{font-family:var(--font-display);font-weight:700;font-size:1.55rem;margin-top:5px;line-height:1.1}
-.kpi-sub{font-size:.72rem;color:var(--muted);margin-top:4px}
-.badge{display:inline-block;font-family:var(--font-display);font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:7px}
+.kpi-label{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi-value{font-family:var(--font-display);font-weight:700;font-size:1.5rem;margin-top:5px;line-height:1.1}
+.kpi-sub{font-size:.7rem;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;font-family:var(--font-display);font-size:.66rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:6px}
 .badge.ok{background:#E2F5EB;color:var(--ok)}
 .badge.bad{background:#FBE9E8;color:var(--danger)}
 
 .rail-card,.chart-card,.table-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:22px}
 .rail-card h2,.chart-card h2,.table-card h2{font-family:var(--font-display);font-size:.95rem;font-weight:600;margin-bottom:4px}
-.card-sub{font-size:.77rem;color:var(--muted);margin-bottom:18px}
+.card-sub{font-size:.77rem;color:var(--muted);margin-bottom:16px}
 .rail{position:relative;height:64px;margin:34px 6px 8px}
 .rail-track{position:absolute;top:28px;left:0;right:0;height:8px;border-radius:999px;background:linear-gradient(90deg,#F2C4C2 0%,#F2C4C2 var(--be-pct,20%),#BCE7DB var(--be-pct,20%),#BCE7DB 100%)}
 .rail-marker{position:absolute;top:6px;transform:translateX(-50%);transition:left .35s cubic-bezier(.4,0,.2,1)}
 .rail-flag{font-family:var(--font-display);font-weight:700;font-size:.72rem;background:var(--ink);color:#fff;padding:4px 9px;border-radius:7px;white-space:nowrap}
 .rail-stick{width:2px;height:22px;background:var(--ink);margin:0 auto}
 .rail-ticks{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);font-family:var(--font-display);margin-top:2px;padding:0 6px}
-.rail-legend{display:flex;gap:18px;font-size:.72rem;color:var(--muted);margin-top:10px}
+.rail-legend{display:flex;gap:18px;font-size:.72rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .dot.red{background:#E8A09D}.dot.green{background:#6CCBB2}
-canvas{width:100%;height:300px;display:block}
-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:540px}
+
+.gridline{stroke:#EAF0F2;stroke-width:1}
+.axis-t{font-family:'IBM Plex Sans',sans-serif;font-size:11px;fill:#8696A3}
+#tip{position:fixed;z-index:90;background:var(--ink);color:#fff;font-size:.72rem;line-height:1.5;padding:7px 10px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;max-width:230px}
+
+.hbar-row{display:grid;gap:3px;margin-bottom:10px}
+.hbar-top{display:flex;justify-content:space-between;font-size:.76rem;gap:12px}
+.hbar-top .nm{color:var(--muted);display:flex;align-items:center;gap:6px;min-width:0}
+.hbar-top .nm span.txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar-top b{font-family:var(--font-display);white-space:nowrap}
+.hbar-track{height:9px;background:var(--sunken);border-radius:3px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:3px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:520px}
 .table-card{overflow-x:auto}
 th{font-family:var(--font-display);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:9px 10px;border-bottom:2px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
-td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 tr.total td{font-weight:600;font-family:var(--font-display);border-top:2px solid var(--ink);background:#F7FBFA}
 tr.profit td{color:var(--accent-deep);font-weight:600}
 .neg{color:var(--danger)}
@@ -116,24 +140,30 @@ tr.profit td{color:var(--accent-deep);font-weight:600}
 .scenario-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
 .scenario-bar .note{font-size:.74rem;color:var(--muted)}
 
-/* lead gate */
+/* tornado */
+.trow{display:grid;grid-template-columns:190px 1fr 74px;gap:10px;align-items:center;margin-bottom:7px;font-size:.75rem}
+.trow .tname{color:var(--muted);text-align:right;line-height:1.25}
+.tbarwrap{position:relative;height:14px;background:var(--sunken);border-radius:4px}
+.tbar{position:absolute;top:0;bottom:0;border-radius:4px}
+.tzero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:50%}
+.trow b{font-family:var(--font-display);font-size:.78rem}
+
+/* lead gate (dormant) */
 .gate-wrap{position:relative}
-.gate-blur{filter:blur(9px);pointer-events:none;user-select:none}
 .gate{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding-top:34px}
-.gate-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 60px rgba(13,27,42,.22);max-width:430px;width:92%;padding:30px 30px 26px;position:sticky;top:60px}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 60px rgba(13,27,42,.22);max-width:430px;width:92%;padding:30px;position:sticky;top:60px}
 .gate-card h2{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:6px}
 .gate-card p{font-size:.83rem;color:var(--muted);margin-bottom:18px}
 .gate-card label{display:block;font-size:.76rem;font-weight:600;margin:12px 0 4px}
-.gate-card input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:.9rem;font-family:var(--font-body)}
-.gate-card input:focus-visible{outline:2px solid var(--accent)}
+.gate-card input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:.9rem}
 .gate-card .btn{width:100%;margin-top:20px;padding:13px}
 .gate-fine{font-size:.68rem;color:var(--muted);margin-top:12px;text-align:center}
 .gate-err{display:none;font-size:.75rem;color:var(--danger);margin-top:10px}
 .gate-err.show{display:block}
 
-footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color:var(--muted)}
+footer{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color:var(--muted)}
 
-/* ---------- print report design: page 1 = summary/assumptions/payback/P&L/investment; page 2 = site requirements ---------- */
+/* ---------- print: page 1 = summary/KPIs/payback/contribution/investment; page 2 = requirements ---------- */
 .print-summary{display:none}
 @media print{
   @page{size:A4;margin:10mm}
@@ -142,20 +172,17 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
   h1{color:var(--ink);font-size:1.15rem}
   .header-sub{display:none}
   .brand-eyebrow{color:var(--accent-deep);margin-bottom:3px}
-  /* hide everything interactive + excluded sections */
   .header-actions,.verticals,.inputs,.presets,.scenario-bar,.gate,
-  .chart-card,#blCard,#abCard{display:none!important}
+  .chart-card,#blCard,#abCard,#mixCard,#capitalCard,#tornadoCard,#marginCard{display:none!important}
   .wrap{display:block;padding:8px 0 0;max-width:none}
   .print-summary{display:block;background:#F0F7F6;border:1px solid #BFDCD7;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.68rem;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .print-summary b{font-family:var(--font-display)}
-  /* compact KPI band */
-  .kpis{grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
-  .kpi{padding:8px 10px 7px}
-  .kpi-label{font-size:.55rem}
-  .kpi-value{font-size:.95rem;margin-top:2px}
-  .kpi-sub{font-size:.55rem;margin-top:1px}
-  .badge{font-size:.55rem;padding:2px 7px;margin-top:3px}
-  /* compact payback rail */
+  .kpis{grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+  .kpi{padding:8px 9px 7px}
+  .kpi-label{font-size:.52rem}
+  .kpi-value{font-size:.88rem;margin-top:2px}
+  .kpi-sub{font-size:.52rem;margin-top:1px}
+  .badge{font-size:.52rem;padding:2px 6px;margin-top:3px}
   .rail-card{padding:10px 14px;margin-bottom:10px}
   .rail-card h2{font-size:.8rem;margin-bottom:2px}
   .card-sub{font-size:.62rem;margin-bottom:6px}
@@ -165,15 +192,13 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
   .rail-stick{height:16px}
   .rail-ticks{font-size:.58rem}
   .rail-legend{font-size:.6rem;margin-top:5px;gap:12px}
-  /* compact tables */
   .table-card{padding:10px 14px;margin-bottom:10px;overflow:visible}
   .table-card h2{font-size:.8rem;margin-bottom:2px}
-  table{min-width:0;font-size:.66rem}
-  td,th{padding:4px 6px}
-  th{font-size:.55rem}
+  table{min-width:0;font-size:.65rem}
+  td,th{padding:3.5px 6px}
+  th{font-size:.54rem}
   .kpi,.rail-card,.table-card{box-shadow:none;break-inside:avoid;page-break-inside:avoid;border:1px solid #CBD5DB}
   .kpi::before,.rail-track,.badge,.dot,tr.total td,tr.profit td,.derived-strip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  /* page 2: site, power & wifi requirements */
   #reqCard{break-before:page;page-break-before:always;margin-top:0}
   #reqCard .derived-strip{margin:10px 0 0;padding:10px 12px}
   #reqCard .derived-strip div{font-size:.68rem!important}
@@ -184,6 +209,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 </style>
 </head>
 <body>
+<div id="tip"></div>
 
 <header>
   <div class="header-inner">
@@ -191,7 +217,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <div>
         <div class="brand-eyebrow">Core Velocity · OxeFit XP1 / XS1 Business Modeling</div>
         <h1>ROI & Business Outcome Calculator</h1>
-        <p class="header-sub" id="headerSub">Model your facility's investment against expected revenue — payback, 5-year return, NPV and IRR, live.</p>
+        <p class="header-sub" id="headerSub">Build your revenue mix, test capacity, and see payback, IRR and peak capital at risk — live.</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-ghost" id="resetBtn">Reset defaults</button>
@@ -213,8 +239,8 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
   <!-- ============ INPUTS ============ -->
   <aside class="panel inputs" aria-label="Calculator inputs">
     <div class="panel-head">
-      <h2>Your <span data-t="unit">facility</span> parameters</h2>
-      <p>Drag sliders or type exact values. Results update instantly.</p>
+      <h2>Your <span data-t="unit">facility</span> model</h2>
+      <p>Build the revenue mix, then tune operations and costs. Results update live.</p>
     </div>
 
     <div class="presets" role="group" aria-label="Scenario presets">
@@ -223,59 +249,82 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <button class="chip" data-preset="aggressive">Aggressive</button>
     </div>
 
-    <div class="section-label">Revenue drivers</div>
-    <div class="field">
-      <label for="rev"><span class="lt">Avg revenue per <span data-t="session">session</span></span> <span class="val" id="rev-val"></span></label>
-      <input type="range" id="rev" min="100" max="2000" step="25" value="500">
-    </div>
+    <div class="section-label">Revenue mix — per <span data-t="unitLower">facility</span> / month</div>
+    <div class="mixhead"><span></span><span>Stream</span><span>Vol/mo</span><span>Price</span></div>
+    <div id="mixRows"></div>
+    <div class="hint" style="padding:2px 20px 4px">Each stream consumes station-hours; utilization is checked against real capacity below.</div>
+
+    <div class="section-label">Operations</div>
     <div class="field">
       <label for="clinics"><span class="lt"><span data-t="units">Facilities</span></span> <span class="val" id="clinics-val"></span></label>
       <input type="range" id="clinics" min="1" max="20" step="1" value="1">
     </div>
     <div class="field">
-      <label for="therapists"><span class="lt"><span data-t="staffPlural">Staff</span> across all <span data-t="unitsLower">facilities</span></span> <span class="val" id="therapists-val"></span></label>
-      <input type="range" id="therapists" min="1" max="60" step="1" value="1">
-    </div>
-    <div class="field">
-      <label for="patients"><span class="lt"><span data-t="clientPlural">Clients</span> / day per <span data-t="staff">staff member</span></span> <span class="val" id="patients-val"></span></label>
-      <input type="range" id="patients" min="1" max="60" step="1" value="10">
-      <div class="hint" id="capacityHint"></div>
-    </div>
-    <div class="field">
-      <label for="days"><span class="lt">Working days / month</span> <span class="val" id="days-val"></span></label>
+      <label for="days"><span class="lt">Operating days / month</span> <span class="val" id="days-val"></span></label>
       <input type="range" id="days" min="10" max="30" step="1" value="26">
     </div>
-    <div class="warn-box" id="capacityWarn">⚠ <b>Capacity check:</b> this load implies <span id="hoursNeeded"></span> session-hours per <span data-t="staff">staff member</span> per day — consider lowering it for a defensible projection.</div>
+    <div class="two-col">
+      <div class="field">
+        <label for="opHours"><span class="lt">Open hrs/day</span></label>
+        <input type="number" id="opHours" min="4" max="24" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="deadHours"><span class="lt">Dead hrs/day</span></label>
+        <input type="number" id="deadHours" min="0" max="12" step="1" value="2">
+      </div>
+    </div>
+    <div class="field">
+      <label for="discount"><span class="lt"><span data-t="discountLabel">Payer discount / promo</span></span> <span class="val" id="discount-val"></span></label>
+      <input type="range" id="discount" min="0" max="50" step="1" value="0">
+      <div class="hint" id="discountHint"></div>
+    </div>
 
-    <div class="section-label">Cost & investment</div>
-    <div class="field">
-      <label for="target"><span class="lt">Target profit / month</span> <span class="val" id="target-val"></span></label>
-      <input type="number" id="target" min="0" step="5000" value="50000">
+    <div class="warn-box" id="utilWarn"></div>
+
+    <div class="section-label">Staffing (auto-derived FTE)</div>
+    <div class="two-col">
+      <div class="field">
+        <label for="salary"><span class="lt"><span data-t="staffCap">Staff</span> salary /mo</span></label>
+        <input type="number" id="salary" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="mgr"><span class="lt">Manager salary /mo</span></label>
+        <input type="number" id="mgr" min="0" step="500" value="0">
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="statutory"><span class="lt">Benefits uplift %</span></label>
+        <input type="number" id="statutory" min="0" max="60" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="sessFte"><span class="lt">Billable hrs /<span data-t="staff">staff</span>/day</span></label>
+        <input type="number" id="sessFte" min="1" max="12" step="0.5" value="6">
+      </div>
     </div>
     <div class="field">
-      <label for="staff"><span class="lt">Staffing &amp; <span data-t="unitLower">facility</span> cost per <span data-t="staff">staff member</span> / month</span></label>
-      <input type="number" id="staff" min="0" step="500" value="12000">
+      <label for="incentive"><span class="lt"><span data-t="staffCap">Staff</span> incentive (% of revenue)</span> <span class="val" id="incentive-val"></span></label>
+      <input type="range" id="incentive" min="0" max="15" step="0.5" value="3">
     </div>
-    <div class="field">
-      <label for="insurance"><span class="lt"><span data-t="overhead">Overhead</span> coverage</span> <span class="val" id="insurance-val"></span></label>
-      <input type="range" id="insurance" min="0" max="80" step="5" value="50">
-      <div class="hint" id="overheadHint"></div>
+
+    <div class="section-label">Facility & running costs / month</div>
+    <div class="two-col">
+      <div class="field"><label for="premises"><span class="lt">Premises allocation</span></label><input type="number" id="premises" min="0" step="500" value="20000"></div>
+      <div class="field"><label for="mkt"><span class="lt">Marketing</span></label><input type="number" id="mkt" min="0" step="500" value="8000"></div>
+      <div class="field"><label for="software"><span class="lt">Software (other)</span></label><input type="number" id="software" min="0" step="100" value="500"></div>
+      <div class="field"><label for="insurancem"><span class="lt">Business insurance</span></label><input type="number" id="insurancem" min="0" step="100" value="800"></div>
+      <div class="field"><label for="admin"><span class="lt">Admin & licences</span></label><input type="number" id="admin" min="0" step="100" value="1500"></div>
+      <div class="field"><label for="training"><span class="lt">Training & certs</span></label><input type="number" id="training" min="0" step="100" value="800"></div>
+      <div class="field"><label for="consum"><span class="lt">Consumables /hr</span></label><input type="number" id="consum" min="0" step="1" value="5"></div>
+      <div class="field"><label for="cards"><span class="lt">Card & gateway %</span></label><input type="number" id="cards" min="0" max="6" step="0.1" value="1.5"></div>
     </div>
-    <div class="field">
-      <label for="xp1"><span class="lt">XP1 units per <span data-t="unitLower">facility</span></span> <span class="val" id="xp1-val"></span></label>
-      <input type="range" id="xp1" min="0" max="5" step="1" value="1">
-    </div>
-    <div class="field">
-      <label for="xs1"><span class="lt">XS1 units per <span data-t="unitLower">facility</span></span> <span class="val" id="xs1-val"></span></label>
-      <input type="range" id="xs1" min="0" max="20" step="1" value="1">
-    </div>
+    <div class="hint" style="padding:0 20px 4px">Marketing runs at 1.4× during the first 6 launch months.</div>
 
     <div class="section-label">Investment term</div>
     <div class="seg" role="group" aria-label="Investment term">
       <button id="seg3" class="active">3 years</button>
       <button id="seg5">5 years</button>
     </div>
-    <div class="hint" style="padding:4px 20px 0">Term sets equipment pricing, ROI horizon and the projection window.</div>
 
     <div class="section-label">Acquisition model</div>
     <div class="seg" role="group" aria-label="Purchase or lease">
@@ -285,72 +334,84 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
     <div class="field" id="leaseField" style="display:none">
       <label for="leasepm"><span class="lt">Lease cost / month / equipped <span data-t="unitLower">facility</span></span></label>
       <input type="number" id="leasepm" min="0" step="500" value="11000">
-      <div class="hint">All XP1 + XS1 units in one facility, bundled monthly.</div>
     </div>
 
-    <div class="section-label">Equipment pricing (editable)</div>
-    <div id="price5" style="display:none">
-      <div class="field"><label for="xp1price"><span class="lt">XP1 CAPEX — 5 yr / unit</span></label><input type="number" id="xp1price" min="0" step="1000" value="412377.72"></div>
-      <div class="field"><label for="xs1price"><span class="lt">XS1 CAPEX — 5 yr / unit</span></label><input type="number" id="xs1price" min="0" step="1000" value="126296.82"></div>
-    </div>
-    <div id="price3">
-      <div class="field"><label for="xp1price3"><span class="lt">XP1 CAPEX — 3 yr / unit</span></label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
-      <div class="field"><label for="xs1price3"><span class="lt">XS1 CAPEX — 3 yr / unit</span></label><input type="number" id="xs1price3" min="0" step="1000" value="50625"></div>
-    </div>
-    <div class="field"><label for="opexsub"><span class="lt">OPEX — subscription &amp; warranty / yr / <span data-t="unitLower">facility</span></span></label><input type="number" id="opexsub" min="0" step="500" value="0"></div>
-
-    <div class="section-label">Power consumption</div>
-    <div class="toggle-row"><input type="checkbox" id="powerToggle" checked><label for="powerToggle">Include electricity cost (auto-calculated from XP1/XS1 load)</label></div>
-    <div id="powerFields">
+    <div class="section-label">Equipment & capital</div>
+    <div class="two-col">
       <div class="field">
-        <label for="tariff"><span class="lt">Electricity tariff / kWh</span> <span class="val" id="tariff-val"></span></label>
-        <input type="number" id="tariff" min="0" step="0.01" value="0.45">
-        <div class="hint">DEWA commercial rates incl. fuel surcharge are typically ~0.38–0.50 AED/kWh.</div>
+        <label for="xp1"><span class="lt">XP1 / <span data-t="unitLower">facility</span></span></label>
+        <input type="number" id="xp1" min="0" max="5" step="1" value="1">
       </div>
       <div class="field">
-        <label for="ophours"><span class="lt">Equipment operating hours / day</span> <span class="val" id="ophours-val"></span></label>
-        <input type="range" id="ophours" min="2" max="16" step="1" value="10">
+        <label for="xs1"><span class="lt">XS1 / <span data-t="unitLower">facility</span></span></label>
+        <input type="number" id="xs1" min="0" max="20" step="1" value="1">
+      </div>
+    </div>
+    <div id="price3">
+      <div class="two-col">
+        <div class="field"><label for="xp1price3"><span class="lt">XP1 — 3 yr / unit</span></label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
+        <div class="field"><label for="xs1price3"><span class="lt">XS1 — 3 yr / unit</span></label><input type="number" id="xs1price3" min="0" step="1000" value="50625"></div>
+      </div>
+    </div>
+    <div id="price5" style="display:none">
+      <div class="two-col">
+        <div class="field"><label for="xp1price"><span class="lt">XP1 — 5 yr / unit</span></label><input type="number" id="xp1price" min="0" step="1000" value="412377.72"></div>
+        <div class="field"><label for="xs1price"><span class="lt">XS1 — 5 yr / unit</span></label><input type="number" id="xs1price" min="0" step="1000" value="126296.82"></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field"><label for="fitout"><span class="lt">Fit-out & installation works</span></label><input type="number" id="fitout" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="amcPct"><span class="lt">AMC / service % of CAPEX /yr</span></label><input type="number" id="amcPct" min="0" max="15" step="0.5" value="0"></div>
+    </div>
+
+    <div class="section-label">Power consumption</div>
+    <div class="toggle-row"><input type="checkbox" id="powerToggle" checked><label for="powerToggle">Include electricity cost (auto from XP1/XS1 load)</label></div>
+    <div id="powerFields">
+      <div class="two-col">
+        <div class="field"><label for="tariff"><span class="lt">Tariff / kWh</span></label><input type="number" id="tariff" min="0" step="0.01" value="0.45"></div>
+        <div class="field"><label for="ophours2"><span class="lt">Equip. hrs/day</span></label><input type="number" id="ophours2" min="2" max="16" step="1" value="10"></div>
       </div>
       <div class="hint" style="padding:0 20px 6px">Load basis: XP1 ~1,750 W and XS1 ~900 W per unit at 230V/50Hz.</div>
     </div>
 
     <div class="section-label">Realism options</div>
-    <div class="toggle-row"><input type="checkbox" id="oxelead"><label for="oxelead">Include OxeLead license cost (AED 15,826 / yr per license)</label></div>
-    <div class="toggle-row"><input type="checkbox" id="rampToggle"><label for="rampToggle">Apply utilization ramp-up</label></div>
-    <div class="field" id="rampField" style="display:none">
+    <div class="toggle-row"><input type="checkbox" id="oxelead"><label for="oxelead">Include OxeLead licenses (AED 15,826 / yr per 2,500 delivered hours)</label></div>
+    <div class="toggle-row"><input type="checkbox" id="rampToggle" checked><label for="rampToggle">Apply utilization ramp-up</label></div>
+    <div class="field" id="rampField">
       <label for="ramp"><span class="lt">Months to full utilization</span> <span class="val" id="ramp-val"></span></label>
-      <input type="range" id="ramp" min="1" max="18" step="1" value="6">
+      <input type="range" id="ramp" min="1" max="18" step="1" value="4">
+    </div>
+    <div class="field">
+      <label for="target"><span class="lt">Target net profit / month (at maturity)</span></label>
+      <input type="number" id="target" min="0" step="5000" value="50000">
     </div>
 
     <div class="derived-strip" aria-live="polite">
-      <h3>Derived utilization</h3>
-      <div class="derived-row"><span><span data-t="sessionCap">Sessions</span> / day</span><b id="d-day"></b></div>
-      <div class="derived-row"><span><span data-t="sessionCap">Sessions</span> / month</span><b id="d-month"></b></div>
-      <div class="derived-row"><span><span data-t="sessionCap">Sessions</span> / year</span><b id="d-year"></b></div>
-      <div class="derived-row"><span>OxeLead licenses needed</span><b id="d-lic"></b></div>
-      <div class="derived-row"><span>Connected power load</span><b id="d-kw"></b></div>
-      <div class="derived-row"><span>Electricity cost / month</span><b id="d-energy"></b></div>
+      <h3>Capacity & load check</h3>
+      <div class="derived-row"><span>Station-hours demanded / mo</span><b id="d-hours"></b></div>
+      <div class="derived-row"><span>Station-hours available / mo</span><b id="d-cap"></b></div>
+      <div class="derived-row"><span>Utilization</span><b id="d-util"></b></div>
+      <div class="derived-row"><span><span data-t="staffPlural">Staff</span> required (FTE)</span><b id="d-fte"></b></div>
+      <div class="derived-row"><span>OxeLead licenses</span><b id="d-lic"></b></div>
+      <div class="derived-row"><span>Connected load</span><b id="d-kw"></b></div>
+      <div class="derived-row"><span>Electricity / mo</span><b id="d-energy"></b></div>
     </div>
   </aside>
 
-  <!-- ============ RESULTS (gated) ============ -->
+  <!-- ============ RESULTS ============ -->
   <main class="gate-wrap">
 
-    <!-- Lead gate temporarily disabled: to re-enable, remove style="display:none" below and change <div id="results"> back to class="gate-blur" -->
+    <!-- Lead gate temporarily disabled: remove display:none and re-add gate-blur to #results to re-enable -->
     <div class="gate" id="gate" style="display:none">
       <div class="gate-card">
         <h2>See your full ROI projection</h2>
-        <p>Enter your details to unlock results, charts and the 5-year investment model. A copy of your inputs is shared with the Core Velocity team so we can follow up with tailored pricing.</p>
+        <p>Enter your details to unlock results. A copy of your inputs is shared with the Core Velocity team.</p>
         <form id="leadForm" novalidate>
-          <label for="leadName">Full name *</label>
-          <input id="leadName" name="name" type="text" autocomplete="name" required>
-          <label for="leadEmail">Work email *</label>
-          <input id="leadEmail" name="email" type="email" autocomplete="email" required>
-          <label for="leadCompany">Company / facility</label>
-          <input id="leadCompany" name="company" type="text" autocomplete="organization">
-          <label for="leadPhone">Phone (optional)</label>
-          <input id="leadPhone" name="phone" type="tel" autocomplete="tel">
-          <button class="btn btn-accent" type="submit" id="leadSubmit">Unlock my results</button>
+          <label for="leadName">Full name *</label><input id="leadName" type="text" autocomplete="name" required>
+          <label for="leadEmail">Work email *</label><input id="leadEmail" type="email" autocomplete="email" required>
+          <label for="leadCompany">Company / facility</label><input id="leadCompany" type="text">
+          <label for="leadPhone">Phone (optional)</label><input id="leadPhone" type="tel">
+          <button class="btn btn-accent" type="submit">Unlock my results</button>
           <div class="gate-err" id="gateErr">Please enter your name and a valid email address.</div>
           <div class="gate-fine">Shared with info@core-velocity.com · No spam, ever.</div>
         </form>
@@ -365,20 +426,21 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
         <button class="btn btn-line" id="saveA">Save as Scenario A</button>
         <button class="btn btn-line" id="saveB">Save as Scenario B</button>
         <button class="btn btn-line" id="clearAB" style="display:none">Clear comparison</button>
-        <span class="note">Snapshot two setups (e.g. 1 vs 3 <span data-t="unitsLower">facilities</span>, or purchase vs lease) and compare below.</span>
+        <span class="note">Snapshot two setups and compare below.</span>
       </div>
 
       <div class="kpis">
-        <div class="kpi gold"><div class="kpi-label">1-Year ROI</div><div class="kpi-value" id="k-roi1"></div><div class="kpi-sub">(Net profit − investment) / investment</div></div>
-        <div class="kpi gold"><div class="kpi-label" id="k-roiT-label">5-Year ROI</div><div class="kpi-value" id="k-roi5"></div><div class="kpi-sub">Across equipment life</div></div>
-        <div class="kpi"><div class="kpi-label">Breakeven</div><div class="kpi-value" id="k-be"></div><div class="kpi-sub" id="k-be-sub"></div></div>
-        <div class="kpi"><div class="kpi-label">IRR (annual)</div><div class="kpi-value" id="k-irr"></div><div class="kpi-sub">Internal rate of return</div></div>
-        <div class="kpi ink"><div class="kpi-label">First-month net profit</div><div class="kpi-value" id="k-m1"></div><div class="kpi-sub" id="k-m1-sub"></div><span class="badge" id="k-m1-badge"></span></div>
+        <div class="kpi"><div class="kpi-label">Cash payback</div><div class="kpi-value" id="k-be"></div><div class="kpi-sub">Investment fully recovered</div></div>
+        <div class="kpi"><div class="kpi-label">Operational breakeven</div><div class="kpi-value" id="k-obe"></div><div class="kpi-sub">First cash-positive month</div></div>
+        <div class="kpi gold"><div class="kpi-label" id="k-roiT-label">3-Year ROI</div><div class="kpi-value" id="k-roi"></div><div class="kpi-sub">Across equipment life</div></div>
+        <div class="kpi gold"><div class="kpi-label">IRR (annual)</div><div class="kpi-value" id="k-irr"></div><div class="kpi-sub">Internal rate of return</div></div>
+        <div class="kpi ink"><div class="kpi-label">Peak capital at risk</div><div class="kpi-value" id="k-peak"></div><div class="kpi-sub">Deepest cash drawdown</div></div>
+        <div class="kpi ink"><div class="kpi-label">Monthly net at maturity</div><div class="kpi-value" id="k-net"></div><div class="kpi-sub" id="k-net-sub"></div><span class="badge" id="k-net-badge"></span></div>
       </div>
 
       <section class="rail-card">
         <h2>Payback timeline</h2>
-        <p class="card-sub">Where your investment is recovered along the <span id="railLife">60</span>-month equipment life.</p>
+        <p class="card-sub">Where your investment is recovered along the <span id="railLife">36</span>-month equipment life.</p>
         <div class="rail">
           <div class="rail-track" id="railTrack"></div>
           <div class="rail-marker" id="railMarker"><div class="rail-flag" id="railFlag"></div><div class="rail-stick"></div></div>
@@ -388,42 +450,66 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       </section>
 
       <section class="chart-card">
-        <h2 id="chartTitle">Cumulative cash position — 5 years</h2>
-        <p class="card-sub" id="chartSub">Cumulative net profit vs. total investment. The crossing point is breakeven.</p>
-        <canvas id="chart" height="300"></canvas>
+        <h2 id="chartTitle">Cumulative cash position</h2>
+        <p class="card-sub">Hover for month-by-month detail. Red shading = capital at risk; green = cash returned.</p>
+        <div id="cashChart"></div>
+        <div class="rail-legend" id="cashLegend"></div>
+      </section>
+
+      <section class="table-card" id="mixCard">
+        <h2>Revenue by stream — at maturity</h2>
+        <p class="card-sub">Monthly revenue contribution of each stream across all <span data-t="unitsLower">facilities</span>.</p>
+        <div id="revBars"></div>
+      </section>
+
+      <section class="table-card" id="plCard">
+        <h2 id="plTitle">Monthly contribution at maturity</h2>
+        <p class="card-sub">Every cost line made explicit — no blanket overhead percentages.</p>
+        <table>
+          <thead><tr><th>Monthly, at maturity</th><th id="curTh">AED</th><th>% rev</th></tr></thead>
+          <tbody id="plBody"></tbody>
+        </table>
+      </section>
+
+      <section class="table-card" id="capitalCard">
+        <h2>Where the capital goes</h2>
+        <p class="card-sub">Upfront investment build-up.</p>
+        <div id="capBars"></div>
+      </section>
+
+      <section class="table-card" id="tornadoCard">
+        <h2>What actually moves the answer</h2>
+        <p class="card-sub">IRR impact of each lever vs. your current plan (annual IRR, percentage points).</p>
+        <div id="tornado"></div>
+      </section>
+
+      <section class="table-card" id="marginCard">
+        <h2>Where the next gain comes from</h2>
+        <p class="card-sub">Net contribution of one additional unit of each stream, after incentive, card fees and consumables.</p>
+        <div id="marginBars"></div>
       </section>
 
       <section class="table-card" id="blCard">
-        <h2 id="blTitle">Purchase vs. lease — 5-year comparison</h2>
-        <p class="card-sub">Same revenue assumptions, two acquisition models. Highlighted column is currently selected.</p>
+        <h2 id="blTitle">Purchase vs. lease</h2>
+        <p class="card-sub">Same revenue plan, two acquisition models. Highlighted column is selected.</p>
         <table>
-          <thead><tr><th>Metric</th><th id="colBuy">Purchase (CAPEX)</th><th id="colLease">Lease / subscription</th></tr></thead>
+          <thead><tr><th>Metric</th><th>Purchase (CAPEX)</th><th>Lease / subscription</th></tr></thead>
           <tbody id="blBody"></tbody>
         </table>
       </section>
 
       <section class="table-card" id="abCard" style="display:none">
         <h2>Scenario comparison — A vs. B</h2>
-        <p class="card-sub">Two saved parameter sets, side by side.</p>
         <table>
           <thead><tr><th>Metric</th><th>Scenario A</th><th>Scenario B</th></tr></thead>
           <tbody id="abBody"></tbody>
         </table>
       </section>
 
-      <section class="table-card" id="plCard">
-        <h2 id="plTitle">Business outcome — P&amp;L per period</h2>
-        <p class="card-sub">Per session, per month and Year 1 — with realism adjustments applied.</p>
-        <table>
-          <thead><tr><th>Line item</th><th>Per session</th><th>Per month</th><th>Year 1</th></tr></thead>
-          <tbody id="plBody"></tbody>
-        </table>
-      </section>
-
       <section class="table-card" id="invCard">
         <h2>Investment summary</h2>
         <table>
-          <thead><tr><th>Item</th><th>CAPEX — <span class="termY">5</span> yr</th><th>OPEX — <span class="termY">5</span> yr</th></tr></thead>
+          <thead><tr><th>Item</th><th>CAPEX</th><th>OPEX — <span class="termY">3</span> yr</th></tr></thead>
           <tbody id="invBody"></tbody>
         </table>
       </section>
@@ -438,9 +524,9 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
         <div class="derived-strip" style="margin:16px 0 0">
           <h3>Wi-Fi & network — important notes</h3>
           <div style="font-size:.78rem;line-height:1.65">
-            <b>XS1:</b> operates best on an <b>802.11ac (5 GHz, WPA2)</b> Wi-Fi network with a minimum of <b>15 Mbps download</b> and <b>5 Mbps upload</b> per unit's network.<br>
+            <b>XS1:</b> operates best on an <b>802.11ac (5 GHz, WPA2)</b> Wi-Fi network with a minimum of <b>15 Mbps download</b> and <b>5 Mbps upload</b>.<br>
             <b>XP1:</b> requires wired <b>Ethernet connectivity (Cat6 cable)</b> — plan a network drop at each XP1 location.<br>
-            <b>Power:</b> all units require <b>230V / 50Hz</b> supply. Discuss dedicated circuits with your electrician based on the total load shown below.
+            <b>Power:</b> all units require <b>230V / 50Hz</b> supply. Discuss dedicated circuits with your electrician based on the total load shown.
           </div>
         </div>
       </section>
@@ -450,7 +536,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 </div>
 
 <footer>
-  Figures are projections based on the parameters entered and OxeFit XP1/XS1 equipment pricing. This tool is for business planning discussion and does not constitute a financial guarantee, offer, or financial advice. Lead details are sent to info@core-velocity.com.
+  Figures are projections based on the parameters entered and OxeFit XP1/XS1 equipment pricing. This tool is for business planning discussion and does not constitute a financial guarantee, offer, or financial advice.
 </footer>
 
 <script>
@@ -458,183 +544,224 @@ footer{max-width:1280px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 "use strict";
 const $ = id => document.getElementById(id);
 
-/* ================= VERTICAL CONFIG ================= */
-const VERTICALS = {
-  rehab:{
-    label:'Rehabilitation Clinic', unit:'Clinic', units:'Clinics / centers', staff:'therapist', staffPlural:'Therapists',
-    client:'patient', clientPlural:'Patients', session:'rehab session (45 min)', sessionCap:'Sessions',
-    overhead:'Insurance & other expenses', overheadHint:'Share of session margin absorbed by insurance reimbursement gaps and other operating costs.',
-    sub:'Model your rehabilitation clinic\u2019s OxeFit investment against expected session revenue — payback, 5-year return, NPV and IRR, live.',
-    minPerSession:45,
-    defaults:{rev:500,clinics:1,therapists:1,patients:10,days:26,target:50000,staff:5000,insurance:50,xp1:1,xs1:1},
-    presets:{conservative:{rev:400,patients:8,days:24,insurance:60,rampOn:true,ramp:9},base:{rev:500,patients:10,days:26,insurance:50,rampOn:false,ramp:6},aggressive:{rev:650,patients:12,days:28,insurance:40,rampOn:false,ramp:3}}
-  },
-  longevity:{
-    label:'Longevity Center', unit:'Center', units:'Centers', staff:'practitioner', staffPlural:'Practitioners',
-    client:'member', clientPlural:'Members', session:'longevity / performance session (60 min)', sessionCap:'Sessions',
-    overhead:'Operating & program overhead', overheadHint:'Share of session margin absorbed by diagnostics, consumables, memberships overhead and marketing.',
-    sub:'Model your longevity center\u2019s OxeFit investment against premium assessment and training revenue — payback, NPV and IRR, live.',
-    minPerSession:60,
-    defaults:{rev:800,clinics:1,therapists:2,patients:6,days:26,target:80000,staff:5000,insurance:35,xp1:1,xs1:1},
-    presets:{conservative:{rev:650,patients:4,days:24,insurance:45,rampOn:true,ramp:9},base:{rev:800,patients:6,days:26,insurance:35,rampOn:false,ramp:6},aggressive:{rev:1100,patients:8,days:28,insurance:25,rampOn:false,ramp:3}}
-  },
-  gym:{
-    label:'Premium Gym', unit:'Gym', units:'Gyms / locations', staff:'coach', staffPlural:'Coaches',
-    client:'member', clientPlural:'Members', session:'guided training session (45 min)', sessionCap:'Sessions',
-    overhead:'Operating overhead', overheadHint:'Share of session margin absorbed by rent allocation, utilities, marketing and membership servicing.',
-    sub:'Model your gym\u2019s OxeFit investment against coached-session and premium-tier revenue — payback, NPV and IRR, live.',
-    minPerSession:45,
-    defaults:{rev:350,clinics:1,therapists:3,patients:10,days:28,target:60000,staff:5000,insurance:25,xp1:1,xs1:2},
-    presets:{conservative:{rev:280,patients:7,days:26,insurance:35,rampOn:true,ramp:9},base:{rev:350,patients:10,days:28,insurance:25,rampOn:false,ramp:6},aggressive:{rev:450,patients:13,days:30,insurance:18,rampOn:false,ramp:3}}
-  },
-  hospital:{
-    label:'Hospital / Physio Department', unit:'Department', units:'Departments / sites', staff:'clinician', staffPlural:'Clinicians',
-    client:'patient', clientPlural:'Patients', session:'outpatient session (45 min)', sessionCap:'Sessions',
-    overhead:'Insurance & hospital overhead', overheadHint:'Share of session margin absorbed by payer mix, hospital overhead allocation and admin costs.',
-    sub:'Model your hospital department\u2019s OxeFit investment against outpatient rehabilitation revenue — payback, NPV and IRR, live.',
-    minPerSession:45,
-    defaults:{rev:600,clinics:1,therapists:4,patients:9,days:26,target:120000,staff:5000,insurance:55,xp1:2,xs1:2},
-    presets:{conservative:{rev:500,patients:7,days:24,insurance:65,rampOn:true,ramp:12},base:{rev:600,patients:9,days:26,insurance:55,rampOn:false,ramp:6},aggressive:{rev:750,patients:11,days:28,insurance:45,rampOn:false,ramp:4}}
-  }
-};
-let vertical = 'rehab';
-
 /* ================= CURRENCY ================= */
-const USD_RATE = 3.67;              // AED per USD
-const MONEY_IDS = ['target','staff','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','tariff'];
+const USD_RATE = 3.67;
 let currency = 'AED';
 const conv = n => currency==='USD' ? n/USD_RATE : n;
 const fmt  = n => isFinite(n) ? new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(n) : '—';
 const fmt2 = n => isFinite(n) ? new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(n) : '—';
 const money = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt(Math.round(conv(n))) : '—';
 const money2 = n => isFinite(n) ? (currency==='USD'?'$':'AED ') + fmt2(conv(n)) : '—';
-// write an AED value into a field, expressed in the active currency
+const pctS = n => isFinite(n) ? (n*100).toFixed(0)+'%' : '—';
+const MONEY_IDS = ['salary','mgr','premises','mkt','software','insurancem','admin','training','consum','target',
+  'xp1price','xs1price','xp1price3','xs1price3','fitout','leasepm','tariff'];
 function setMoneyField(id, aedVal){
-  $(id).value = currency==='USD' ? +(aedVal/USD_RATE).toFixed(id==='tariff'?3:2) : aedVal;
+  $(id).value = currency==='USD' ? +(aedVal/USD_RATE).toFixed(id==='tariff'?3:2) : +aedVal.toFixed(2);
 }
 
-/* ================= STATE ================= */
-const ids = ['rev','clinics','therapists','patients','days','target','staff','insurance','xp1','xs1','xp1price','xs1price','xp1price3','xs1price3','opexsub','leasepm','tariff','ophours','ramp'];
-const W_XP1 = 1750, W_XS1 = 900;     // watts per unit at 230V/50Hz
-const OXELEAD_PRICE = 15826;         // AED per license per year
-let lease = false;
-let term = 3;                        // 3 or 5 year investment term (default: 3)
-let scenA = null, scenB = null;
+/* ================= VERTICAL CONFIG ================= */
+const SC = ['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)','var(--s7)'];
+const OXELEAD_PRICE = 15826, W_XP1 = 1750, W_XS1 = 900;
 
-function readInputs(){
+const VERTICALS = {
+  rehab:{
+    label:'Rehabilitation Clinic', unit:'Clinic', units:'Clinics', staff:'therapist', staffCap:'Therapist', staffPlural:'Therapists',
+    discountLabel:'Insurance / payer adjustment', discountHint:'Average haircut between rack rate and reimbursed amount.',
+    sub:'Model your rehabilitation clinic\u2019s OxeFit revenue mix against capacity and cost — payback, IRR and peak capital, live.',
+    defaults:{discount:15, premises:20000, mkt:8000, cards:1.5, target:50000, xp1:1, xs1:1},
+    streams:[
+      {k:'ins',   name:'Insurance-funded sessions',     hrs:0.75, n:160, price:500},
+      {k:'cash',  name:'Self-pay sessions',             hrs:0.75, n:60,  price:600},
+      {k:'assess',name:'Initial assessments',           hrs:1,    n:20,  price:800},
+      {k:'pkg',   name:'Recovery packages (monthly)',   hrs:4,    n:10,  price:3500},
+      {k:'sport', name:'Sports performance blocks',     hrs:1,    n:15,  price:900}
+    ]
+  },
+  longevity:{
+    label:'Longevity Center', unit:'Center', units:'Centers', staff:'practitioner', staffCap:'Practitioner', staffPlural:'Practitioners',
+    discountLabel:'Promotions / founder discounts', discountHint:'Average discount off rack pricing across the book.',
+    sub:'Model your longevity center\u2019s membership and program mix against capacity and cost — payback, IRR and peak capital, live.',
+    defaults:{discount:0, premises:30000, mkt:15000, cards:2, target:80000, xp1:1, xs1:2},
+    streams:[
+      {k:'member',name:'Longevity membership (monthly)',hrs:4,  n:40, price:2000},
+      {k:'assess',name:'Baseline longevity assessment', hrs:2,  n:10, price:1800},
+      {k:'reass', name:'Quarterly reassessment',        hrs:1,  n:15, price:800},
+      {k:'open',  name:'Open training block',           hrs:1,  n:80, price:180},
+      {k:'corp',  name:'Corporate executive cohort',    hrs:30, n:1,  price:12000},
+      {k:'resid', name:'Wellness residential program',  hrs:15, n:2,  price:12500}
+    ]
+  },
+  gym:{
+    label:'Premium Gym', unit:'Gym', units:'Gyms', staff:'coach', staffCap:'Coach', staffPlural:'Coaches',
+    discountLabel:'Promotions / corporate discounts', discountHint:'Average discount off rack pricing across the book.',
+    sub:'Model your gym\u2019s OxeFit premium-tier and coached revenue against capacity and cost — payback, IRR and peak capital, live.',
+    defaults:{discount:5, premises:35000, mkt:12000, cards:2, target:60000, xp1:1, xs1:2},
+    streams:[
+      {k:'tier',  name:'OxeFit premium memberships',    hrs:3,   n:80,  price:600},
+      {k:'pt',    name:'Personal training sessions',    hrs:0.75,n:150, price:250},
+      {k:'onb',   name:'Onboarding assessments',        hrs:1,   n:25,  price:400},
+      {k:'class', name:'Small-group classes (per head)',hrs:0.35,n:200, price:90},
+      {k:'corp',  name:'Corporate wellness contracts',  hrs:25,  n:1,   price:8000}
+    ]
+  },
+  hospital:{
+    label:'Hospital / Physio Department', unit:'Department', units:'Departments', staff:'clinician', staffCap:'Clinician', staffPlural:'Clinicians',
+    discountLabel:'Payer mix / insurance adjustment', discountHint:'Average haircut between rack rate and reimbursed amount.',
+    sub:'Model your hospital department\u2019s outpatient rehabilitation mix against capacity and cost — payback, IRR and peak capital, live.',
+    defaults:{discount:20, premises:0, mkt:3000, cards:0.5, target:120000, xp1:2, xs1:2},
+    streams:[
+      {k:'ins',   name:'Insurance outpatient sessions', hrs:0.75, n:280, price:550},
+      {k:'cash',  name:'Self-pay sessions',             hrs:0.75, n:60,  price:650},
+      {k:'postop',name:'Post-surgical rehab packages',  hrs:6,    n:12,  price:4500},
+      {k:'refer', name:'Physician-referred assessments',hrs:1,    n:25,  price:900},
+      {k:'sports',name:'Sports medicine programs',      hrs:3,    n:10,  price:2500}
+    ]
+  }
+};
+let vertical = 'rehab';
+const PRESETS = {
+  conservative:{vol:0.6, price:1.0, ramp:9, rampOn:true},
+  base:{vol:1.0, price:1.0, ramp:4, rampOn:true},
+  aggressive:{vol:1.3, price:1.1, ramp:3, rampOn:false}
+};
+
+/* ================= STATE ================= */
+const ids = ['clinics','days','opHours','deadHours','discount','salary','mgr','statutory','sessFte','incentive',
+  'premises','mkt','software','insurancem','admin','training','consum','cards','xp1','xs1',
+  'xp1price','xs1price','xp1price3','xs1price3','fitout','amcPct','leasepm','tariff','ophours2','ramp','target'];
+let lease = false, term = 3, scenA = null, scenB = null;
+
+function buildMixRows(){
+  const V = VERTICALS[vertical];
+  $('mixRows').innerHTML = V.streams.map((s,i)=>`
+    <div class="mixrow">
+      <div class="sw" style="background:${SC[i%7]}"></div>
+      <span class="mname">${s.name}</span>
+      <input type="number" id="n_${s.k}" min="0" step="1" value="${s.n}" aria-label="${s.name} volume">
+      <input type="number" id="p_${s.k}" min="0" step="10" value="${currency==='USD'?+(s.price/USD_RATE).toFixed(2):s.price}" aria-label="${s.name} price">
+    </div>`).join('');
+  V.streams.forEach(s=>{
+    $('n_'+s.k).addEventListener('input',()=>{clearChips();render();});
+    $('p_'+s.k).addEventListener('input',()=>{clearChips();render();});
+  });
+}
+function streamMoneyIds(){ return VERTICALS[vertical].streams.map(s=>'p_'+s.k); }
+
+function readState(){
   const v = {};
-  ids.forEach(id => {
+  ids.forEach(id=>{
     let val = parseFloat($(id).value) || 0;
-    if(currency==='USD' && MONEY_IDS.includes(id)) val *= USD_RATE;   // canonical model is AED
+    if(currency==='USD' && MONEY_IDS.includes(id)) val *= USD_RATE;
     v[id] = val;
+  });
+  v.mix = VERTICALS[vertical].streams.map((s,i)=>{
+    let price = parseFloat($('p_'+s.k).value)||0;
+    if(currency==='USD') price *= USD_RATE;
+    return {...s, i, n:parseFloat($('n_'+s.k).value)||0, price};
   });
   v.oxelead = $('oxelead').checked;
   v.rampOn  = $('rampToggle').checked;
   v.power   = $('powerToggle').checked;
-  v.lease   = lease;
-  v.term    = term;
-  v.vertical = vertical;
+  v.lease = lease; v.term = term; v.vertical = vertical;
   return v;
 }
 
-/* ================= FINANCE HELPERS ================= */
-function npv(rateMonthly, cashflows){ // cashflows[0] at t=0
-  return cashflows.reduce((acc,cf,t)=>acc + cf/Math.pow(1+rateMonthly,t), 0);
-}
-function irrMonthly(cashflows){ // bisection
-  let lo=-0.99, hi=1.0;
-  const f = r => npv(r,cashflows);
-  if(f(lo)*f(hi) > 0) return NaN;
-  for(let i=0;i<100;i++){
-    const mid=(lo+hi)/2, v=f(mid);
-    if(Math.abs(v)<1e-7) return mid;
-    (f(lo)*v<0) ? hi=mid : lo=mid;
-  }
+/* ================= CORE MODEL ================= */
+function irrMonthly(cf){
+  const npvf = r => cf.reduce((a,c,t)=>a+c/Math.pow(1+r,t),0);
+  let lo=-0.95, hi=3.0;
+  if(npvf(lo)*npvf(hi) > 0) return NaN;
+  for(let i=0;i<200;i++){ const m=(lo+hi)/2; (npvf(m)>0)?lo=m:hi=m; }
   return (lo+hi)/2;
 }
 
-/* ================= CORE MODEL ================= */
-function calc(v, forceLease){
+function compute(v, forceLease){
   const isLease = forceLease!==undefined ? forceLease : v.lease;
   const T = v.term, MONTHS = T*12;
-  const c = {};
-  c.term = T; c.months = MONTHS;
-  c.sessDay   = v.therapists * v.patients;
-  c.sessMonth = c.sessDay * v.days;
-  c.sessYear  = c.sessMonth * 12;
-  c.licenses  = Math.ceil(c.sessYear / 2500);
-  const insur = v.insurance/100;
+  const c = {term:T, months:MONTHS};
+  const disc = v.discount/100, inc = v.incentive/100, cardp = v.cards/100, stat = 1+v.statutory/100;
 
-  // ramp factors
-  const mf = [];
-  for(let m=1;m<=MONTHS;m++) mf.push(v.rampOn && m<=v.ramp ? m/v.ramp : 1);
-  const y1Factor = mf.slice(0,12).reduce((a,b)=>a+b,0)/12;
-  c.mf = mf; c.y1Factor = y1Factor;
+  // revenue & capacity (per whole business = per-facility mix × clinics)
+  c.rack = v.mix.reduce((a,m)=>a+m.n*m.price,0) * v.clinics;
+  c.rev  = c.rack*(1-disc);
+  c.hours = v.mix.reduce((a,m)=>a+m.n*m.hrs,0) * v.clinics;
+  c.stations = (v.xp1+v.xs1)*v.clinics;
+  c.sellable = Math.max(1, v.opHours - v.deadHours);
+  c.capacity = c.stations * c.sellable * v.days;
+  c.util = c.capacity>0 ? c.hours/c.capacity : 0;
 
-  // P&L (full utilization basis)
-  c.revSession = v.rev;
-  c.revMonth   = v.rev * c.sessMonth;
-  c.costMonth  = v.staff * v.therapists;
-  c.costSession= c.sessMonth ? c.costMonth/c.sessMonth : 0;
-  c.marginMonth= c.revMonth - c.costMonth;
-  c.marginSession = c.revSession - c.costSession;
-  c.oxeleadYear = v.oxelead ? c.licenses*OXELEAD_PRICE : 0;
+  // staffing: FTE from delivered hours
+  const fteFor = hrs => Math.max(1, Math.ceil(hrs/Math.max(1,v.sessFte*v.days)));
+  c.fte = fteFor(c.hours);
+  const staffFor = hrs => (v.salary*fteFor(hrs) + v.mgr) * stat;
+  c.staffCost = staffFor(c.hours);
 
-  // power consumption — auto from unit counts
-  c.loadKW = (v.xp1*W_XP1 + v.xs1*W_XS1) * v.clinics / 1000;
-  c.energyMonth = v.power ? c.loadKW * v.ophours * v.days * v.tariff : 0;
-  c.energyYear  = c.energyMonth * 12;
+  // equipment & capital
+  const xp1U = T===3? v.xp1price3 : v.xp1price;
+  const xs1U = T===3? v.xs1price3 : v.xs1price;
+  c.capexXP1 = xp1U*v.xp1*v.clinics;
+  c.capexXS1 = xs1U*v.xs1*v.clinics;
+  c.equip = isLease? 0 : c.capexXP1+c.capexXS1;
+  c.capex = c.equip + v.fitout;
+  c.leaseMonth = isLease? v.leasepm*v.clinics : 0;
 
-  // investment — term-specific unit pricing
-  const xp1Unit = T===3 ? v.xp1price3 : v.xp1price;
-  const xs1Unit = T===3 ? v.xs1price3 : v.xs1price;
-  c.capexXP1 = xp1Unit * v.xp1 * v.clinics;
-  c.capexXS1 = xs1Unit * v.xs1 * v.clinics;
-  c.capex    = isLease ? 0 : c.capexXP1 + c.capexXS1;
-  c.leaseMonth = isLease ? v.leasepm * v.clinics : 0;
-  c.leaseYear  = c.leaseMonth*12;
-  c.opexSubYear = v.opexsub * v.clinics;
+  // opex lines (monthly, at maturity)
+  c.loadKW = (v.xp1*W_XP1 + v.xs1*W_XS1)*v.clinics/1000;
+  c.elec = v.power ? c.loadKW*v.ophours2*v.days*v.tariff : 0;
+  c.amc  = isLease? 0 : c.equip*(v.amcPct/100)/12;
+  c.consumables = c.hours*v.consum;
+  c.oxeleadYear = v.oxelead ? Math.ceil(c.hours*12/2500)*OXELEAD_PRICE : 0;
+  c.licenses = Math.ceil(c.hours*12/2500);
+  c.incent = c.rev*inc;
+  c.cardFee = c.rev*cardp;
 
-  // annual net profit at steady state
-  c.netProfitYear = (c.revMonth*12) - (c.costMonth*12) - (c.marginMonth*insur*12) - c.opexSubYear - c.oxeleadYear - c.leaseYear - c.energyYear;
-  c.netProfitMonth = c.netProfitYear/12;
+  c.lines = [
+    ['Staff ('+c.fte+' FTE + mgr, incl. benefits)', c.staffCost],
+    ['Staff incentive ('+v.incentive+'% rev)', c.incent],
+    ['Premises allocation', v.premises],
+    ['Marketing', v.mkt],
+    ['Equipment lease', c.leaseMonth],
+    ['AMC / service', c.amc],
+    ['Consumables', c.consumables],
+    ['OxeLead licenses ('+c.licenses+')', c.oxeleadYear/12*(v.oxelead?1:0)],
+    ['Software & licences', v.software],
+    ['Card & gateway ('+v.cards+'% rev)', c.cardFee],
+    ['Business insurance', v.insurancem],
+    ['Admin & licences', v.admin],
+    ['Training & certification', v.training],
+    ['Electricity ('+fmt2(c.loadKW)+' kW)', c.elec]
+  ].filter(l=>l[1]>0.5);
+  c.opex = c.lines.reduce((a,l)=>a+l[1],0);
+  c.net = c.rev - c.opex;
 
-  // year-1 (with ramp): revenue, overhead & energy scale with utilization; staff/lease/sub fixed
-  c.revYear1 = c.revMonth*12*y1Factor;
-  c.netProfitYear1 = (c.revMonth*12*y1Factor) - (c.costMonth*12) - (c.marginMonth*insur*12*y1Factor) - c.opexSubYear - c.oxeleadYear - c.leaseYear - (c.energyYear*y1Factor);
-
-  // monthly cash flow series (t=0 capex outflow, then MONTHS months)
-  const cash = [-c.capex];
-  let cum = 0; c.cumSeries=[]; c.beMonth = NaN;
+  // cash engine
+  const flows=[-c.capex]; let cash=-c.capex; c.cum=[]; c.be=null; c.obe=null;
   for(let m=0;m<MONTHS;m++){
-    const f = mf[m];
-    const net = (c.revMonth*f) - c.costMonth - (c.marginMonth*insur*f) - (c.opexSubYear/12) - (c.oxeleadYear/12) - c.leaseMonth - (c.energyMonth*f);
-    cash.push(net);
-    cum += net;
-    c.cumSeries.push(cum);
-    if(isNaN(c.beMonth) && c.capex>0 && cum >= c.capex) c.beMonth = m+1;
+    const u = v.rampOn ? Math.min(1,(m+1)/Math.max(1,v.ramp)) : 1;
+    const r = c.rev*u;
+    const s = staffFor(c.hours*Math.max(0.55,u));
+    const o = s + v.premises + c.elec*Math.max(0.45,u) + c.amc + v.software + v.insurancem
+            + v.admin + v.training + v.mkt*(m<6?1.4:1) + c.leaseMonth
+            + r*(inc+cardp) + c.consumables*u + (c.oxeleadYear/12);
+    const f = r-o;
+    flows.push(f); cash+=f; c.cum.push(cash);
+    if(c.obe===null && f>0) c.obe=m+1;
+    if(c.be===null && cash>=0) c.be=m+1;
   }
-  c.cash = cash;
+  c.flows = flows;
+  c.peak = -Math.min(...c.cum, 0);
+  c.endCash = c.cum[MONTHS-1];
 
-  // headline metrics
-  c.roi1 = c.capex ? (c.netProfitYear - c.capex)/c.capex : NaN;
-  c.roiT = c.capex ? ((c.netProfitYear*T) - c.capex)/c.capex : NaN;
-  c.breakevenMonths = (c.capex>0 && c.netProfitYear>0) ? c.capex/c.netProfitYear*12 : NaN;
-  const irrM = c.capex>0 ? irrMonthly(cash) : NaN;
-  c.irr = isFinite(irrM) ? Math.pow(1+irrM,12)-1 : NaN;
+  const annualNet = c.net*12;
+  c.roi1 = c.capex>0 ? (annualNet-c.capex)/c.capex : NaN;
+  c.roiT = c.capex>0 ? (annualNet*T-c.capex)/c.capex : NaN;
+  const irrM = c.capex>0 ? irrMonthly(flows) : NaN;
+  c.irr = isFinite(irrM)? Math.pow(1+irrM,12)-1 : NaN;
 
-  // first month (Excel D45 logic: rev − staff − overhead − annual capex share; lease replaces capex share)
-  const f1 = mf[0];
-  c.firstMonth = (c.revMonth*f1) - c.costMonth - (c.marginMonth*insur*f1) - (c.capex/T) - c.leaseMonth - (c.opexSubYear/12) - (c.oxeleadYear/12) - (c.energyMonth*f1);
-
-  // term totals
-  c.opexStaff5 = c.costMonth*12*T;
-  c.opexInsur5 = c.marginMonth*insur*12*T;
-  c.opexSub5 = c.opexSubYear*T;
-  c.opexLease5 = c.leaseYear*T;
-  c.opexOxe5 = c.oxeleadYear*T;
-  c.opexEnergy5 = c.energyYear*T;
-  c.opex5 = c.opexStaff5+c.opexInsur5+c.opexSub5+c.opexLease5+c.opexOxe5+c.opexEnergy5;
+  // term totals for investment table
+  c.opexTerm = {};
+  c.lines.forEach(l=>c.opexTerm[l[0]]=l[1]*12*T);
+  c.opexTermTotal = c.opex*12*T;
   return c;
 }
 
@@ -642,130 +769,241 @@ function calc(v, forceLease){
 function applyVertical(){
   const V = VERTICALS[vertical];
   document.querySelectorAll('[data-t]').forEach(el=>{
-    const k = el.dataset.t;
-    const map = {
-      unit:V.unit, unitLower:V.unit.toLowerCase(), units:V.units, unitsLower:V.units.toLowerCase(),
-      staff:V.staff, staffPlural:V.staffPlural, client:V.client, clientPlural:V.clientPlural,
-      session:V.session, sessionCap:V.sessionCap, overhead:V.overhead
-    };
-    if(map[k]!==undefined) el.textContent = map[k];
+    const map = {unit:V.unit, unitLower:V.unit.toLowerCase(), units:V.units, unitsLower:V.units.toLowerCase(),
+      staff:V.staff, staffCap:V.staffCap, staffPlural:V.staffPlural, discountLabel:V.discountLabel};
+    if(map[el.dataset.t]!==undefined) el.textContent = map[el.dataset.t];
   });
   $('headerSub').textContent = V.sub;
-  $('overheadHint').textContent = V.overheadHint;
-  $('capacityHint').textContent = `At ${V.minPerSession} min per session, ~${Math.floor(600/V.minPerSession)}–${Math.floor(720/V.minPerSession)}/day is a realistic ceiling per ${V.staff}.`;
-  $('plTitle').textContent = `Business outcome — ${V.label} P&L`;
+  $('discountHint').textContent = V.discountHint;
+  $('plTitle').textContent = 'Monthly contribution at maturity — '+V.label;
 }
-
 function loadDefaults(){
   const V = VERTICALS[vertical];
   Object.entries(V.defaults).forEach(([k,val])=>{
     if(!$(k)) return;
-    if(MONEY_IDS.includes(k)) setMoneyField(k, val);   // defaults are defined in AED
-    else $(k).value = val;
+    if(MONEY_IDS.includes(k)) setMoneyField(k,val); else $(k).value = val;
   });
-  $('oxelead').checked=false; $('rampToggle').checked=false; $('rampField').style.display='none';
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  buildMixRows();
+  $('oxelead').checked=false; $('rampToggle').checked=true; $('rampField').style.display='block';
+  $('ramp').value = 4;
+  document.querySelectorAll('.chip').forEach(ch=>ch.classList.remove('active'));
   document.querySelector('[data-preset=base]').classList.add('active');
+}
+
+/* ================= CHARTS ================= */
+const tip = $('tip');
+function showTip(e,html){ tip.innerHTML=html; tip.style.opacity=1;
+  const r=tip.getBoundingClientRect();
+  let x=e.clientX+14, y=e.clientY-r.height-10;
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-14;
+  if(y<8) y=e.clientY+18;
+  tip.style.left=x+'px'; tip.style.top=y+'px'; }
+function hideTip(){ tip.style.opacity=0; }
+
+function cashChart(c){
+  const W=980,H=300,P={t:18,r:20,b:32,l:76}, iw=W-P.l-P.r, ih=H-P.t-P.b;
+  const data=c.cum.map(conv), n=data.length;
+  const min=Math.min(0,...data), max=Math.max(0,...data);
+  const pad=(max-min)*0.08||1;
+  const y=v=>P.t+ih-(v-(min-pad))/((max+pad)-(min-pad))*ih;
+  const x=i=>P.l+i/(n-1)*iw;
+  const zeroY=y(0);
+  const ticks=[]; const step=((max+pad)-(min-pad))/5;
+  for(let i=0;i<=5;i++) ticks.push((min-pad)+step*i);
+  const kfmt = v => Math.abs(v)>=1e6 ? (v/1e6).toFixed(1)+'M' : fmt(Math.round(v/1000))+'k';
+  const line=data.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const aNeg=`M${x(0)},${zeroY}`+data.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.min(v,0)).toFixed(1)}`).join('')+`L${x(n-1)},${zeroY}Z`;
+  const aPos=`M${x(0)},${zeroY}`+data.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.max(v,0)).toFixed(1)}`).join('')+`L${x(n-1)},${zeroY}Z`;
+  const mticks=[]; for(let m=0;m<n;m+=12) mticks.push(m); if(mticks[mticks.length-1]!==n-1) mticks.push(n-1);
+  $('cashChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative cash position" style="width:100%;height:auto">
+    ${ticks.map(v=>`<line class="gridline" x1="${P.l}" x2="${W-P.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
+      <text class="axis-t" x="${P.l-9}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end">${kfmt(v)}</text>`).join('')}
+    <line x1="${P.l}" x2="${W-P.r}" y1="${zeroY.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#5B6B78" stroke-width="1.5"/>
+    <path d="${aNeg}" fill="#D9534F" opacity=".12"/><path d="${aPos}" fill="#1E9E62" opacity=".14"/>
+    ${c.be?`<line x1="${x(c.be-1).toFixed(1)}" x2="${x(c.be-1).toFixed(1)}" y1="${P.t}" y2="${P.t+ih}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="${x(c.be-1).toFixed(1)}" cy="${zeroY.toFixed(1)}" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+      <text class="axis-t" x="${x(c.be-1).toFixed(1)}" y="${P.t-4}" text-anchor="middle" fill="var(--accent-deep)" style="font-weight:600">payback m${c.be}</text>`:''}
+    <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${x(n-1).toFixed(1)}" cy="${y(data[n-1]).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+    ${mticks.map(i=>`<text class="axis-t" x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="middle">m${i+1}</text>`).join('')}
+    <rect id="cashHit" x="${P.l}" y="${P.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:crosshair"/>
+    <g id="cashCross" style="opacity:0"><line y1="${P.t}" y2="${P.t+ih}" stroke="#8696A3" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle r="5" fill="var(--accent)" stroke="#fff" stroke-width="2"/></g></svg>`;
+  $('cashLegend').innerHTML=
+    `<span><span class="swatch" style="background:var(--accent)"></span> Cumulative cash</span>
+     <span><span class="swatch" style="background:#D9534F;opacity:.35"></span> Capital at risk (peak ${money(c.peak)})</span>
+     <span><span class="swatch" style="background:#1E9E62;opacity:.4"></span> Cash returned (end: ${money(c.endCash)})</span>`;
+  const hit=$('cashHit'), cross=$('cashCross');
+  hit.addEventListener('mousemove', e=>{
+    const box=hit.getBoundingClientRect();
+    const i=Math.max(0,Math.min(n-1,Math.round((e.clientX-box.left)/box.width*(n-1))));
+    cross.style.opacity=1;
+    cross.querySelector('line').setAttribute('x1',x(i)); cross.querySelector('line').setAttribute('x2',x(i));
+    cross.querySelector('circle').setAttribute('cx',x(i)); cross.querySelector('circle').setAttribute('cy',y(data[i]));
+    showTip(e,`<b>Month ${i+1}</b><br>Cumulative ${money(c.cum[i])}<br>That month ${money(c.flows[i+1])}`);
+  });
+  hit.addEventListener('mouseleave', ()=>{cross.style.opacity=0; hideTip();});
+}
+
+function hBars(el, rows, total, colorFn){
+  const max = Math.max(...rows.map(r=>r.v),1);
+  el.innerHTML = rows.map((r,i)=>`
+    <div class="hbar-row">
+      <div class="hbar-top">
+        <span class="nm"><span class="swatch" style="background:${colorFn?colorFn(r,i):'var(--accent)'}"></span><span class="txt">${r.name}</span></span>
+        <b>${money(r.v)}${total?` <span style="color:var(--muted);font-weight:400">· ${(r.v/total*100).toFixed(0)}%</span>`:''}</b>
+      </div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${(r.v/max*100).toFixed(1)}%;background:${colorFn?colorFn(r,i):'var(--accent)'}"></div></div>
+    </div>`).join('');
+}
+
+function tornado(v, base){
+  if(!isFinite(base.irr)){ $('tornado').innerHTML='<p class="card-sub">IRR unavailable for the current plan (e.g. lease with no upfront capital).</p>'; return; }
+  const top = [...v.mix].sort((a,b)=>b.n*b.price-a.n*a.price).slice(0,2);
+  const levers = [
+    [top[0].name+' −30%', s=>{s.mix=s.mix.map(m=>m.k===top[0].k?{...m,n:m.n*0.7}:m);}],
+    [top[0].name+' +30%', s=>{s.mix=s.mix.map(m=>m.k===top[0].k?{...m,n:m.n*1.3}:m);}],
+    ...(top[1]?[[top[1].name+' +30%', s=>{s.mix=s.mix.map(m=>m.k===top[1].k?{...m,n:m.n*1.3}:m);}]]:[]),
+    ['All prices −15%', s=>{s.mix=s.mix.map(m=>({...m,price:m.price*0.85}));}],
+    ['All prices +15%', s=>{s.mix=s.mix.map(m=>({...m,price:m.price*1.15}));}],
+    ['Slow ramp (9 months)', s=>{s.rampOn=true;s.ramp=9;}],
+    ['Staff salaries +25%', s=>{s.salary*=1.25;s.mgr*=1.25;}],
+    ['Premises ×1.5', s=>{s.premises*=1.5;}]
+  ];
+  const rows = levers.map(([name,mod])=>{
+    const s = {...v, mix:v.mix.map(m=>({...m}))};
+    mod(s);
+    const r = compute(s);
+    return {name, d: (isFinite(r.irr)?r.irr:0) - base.irr};
+  });
+  const maxAbs = Math.max(...rows.map(r=>Math.abs(r.d)), 0.01);
+  $('tornado').innerHTML = rows.map(r=>{
+    const w = Math.abs(r.d)/maxAbs*50;
+    const left = r.d<0 ? 50-w : 50;
+    const col = r.d<0 ? '#D9534F' : '#1E9E62';
+    return `<div class="trow">
+      <span class="tname">${r.name}</span>
+      <div class="tbarwrap"><div class="tzero"></div><div class="tbar" style="left:${left}%;width:${w}%;background:${col};opacity:.8"></div></div>
+      <b style="color:${col}">${r.d>=0?'+':''}${(r.d*100).toFixed(0)} pp</b>
+    </div>`;}).join('');
 }
 
 /* ================= RENDER ================= */
 function render(){
-  const v = readInputs();
+  const v = readState();
   const V = VERTICALS[vertical];
-  const c = calc(v);
+  const c = compute(v);
 
-  $('rev-val').textContent = money(v.rev);
   $('clinics-val').textContent = v.clinics;
-  $('therapists-val').textContent = v.therapists;
-  $('patients-val').textContent = v.patients;
   $('days-val').textContent = v.days+' days';
-  $('insurance-val').textContent = v.insurance+'%';
-  $('xp1-val').textContent = v.xp1; $('xs1-val').textContent = v.xs1;
-  $('tariff-val').textContent = money2(v.tariff)+'/kWh';
-  $('ophours-val').textContent = v.ophours+' hrs';
+  $('discount-val').textContent = v.discount+'%';
+  $('incentive-val').textContent = v.incentive+'%';
   $('ramp-val').textContent = v.ramp+' months';
-  $('target-val').textContent = money(v.target);
 
-  const hrs = v.patients * V.minPerSession/60;
-  $('hoursNeeded').textContent = fmt2(hrs);
-  $('capacityWarn').classList.toggle('show', hrs>10);
-
-  $('d-day').textContent = fmt(c.sessDay);
-  $('d-month').textContent = fmt(c.sessMonth);
-  $('d-year').textContent = fmt(c.sessYear);
-  $('d-lic').textContent = c.licenses + (v.oxelead?' (cost included)':' (cost not charged)');
+  // capacity check
+  $('d-hours').textContent = fmt(c.hours);
+  $('d-cap').textContent = fmt(c.capacity);
+  $('d-util').textContent = (c.util*100).toFixed(0)+'%';
+  $('d-fte').textContent = c.fte;
+  $('d-lic').textContent = c.licenses + (v.oxelead?' (cost included)':' (not charged)');
   $('d-kw').textContent = fmt2(c.loadKW)+' kW';
-  $('d-energy').textContent = v.power ? money(c.energyMonth) : 'excluded';
+  $('d-energy').textContent = v.power? money(c.elec) : 'excluded';
+  const uw = $('utilWarn');
+  if(c.util>1){ uw.className='warn-box bad show'; uw.innerHTML='⚠ <b>Over capacity:</b> the mix demands '+fmt(c.hours)+' station-hours but only '+fmt(c.capacity)+' are available ('+(c.util*100).toFixed(0)+'%). Add units, extend hours, or trim volumes.'; }
+  else if(c.util>0.85){ uw.className='warn-box show'; uw.innerHTML='⚠ <b>Tight capacity:</b> '+(c.util*100).toFixed(0)+'% utilization leaves little scheduling headroom. Above ~85% expect waitlists and churn.'; }
+  else uw.className='warn-box';
 
   // KPIs
+  const beShow = c.be, obeShow = c.obe;
+  $('k-be').textContent = v.lease&&c.capex===0 ? 'Month 1' : (beShow? 'Month '+beShow : (c.capex>0?'Beyond term':'—'));
+  $('k-obe').textContent = obeShow? 'Month '+obeShow : 'Not in term';
   $('k-roiT-label').textContent = c.term+'-Year ROI';
-  $('k-roi1').textContent = v.lease ? 'n/a (lease)' : (isFinite(c.roi1)?(c.roi1*100).toFixed(0)+'%':'—');
-  $('k-roi5').textContent = v.lease ? 'n/a (lease)' : (isFinite(c.roiT)?(c.roiT*100).toFixed(0)+'%':'—');
-  const be = v.rampOn && isFinite(c.beMonth) ? c.beMonth : c.breakevenMonths;
-  $('k-be').textContent = v.lease ? 'Month 1' : (isFinite(be)? fmt2(be)+' mo' : 'No payback');
-  $('k-be-sub').textContent = v.lease ? 'No upfront investment to recover' : 'Investment ÷ annual net profit × 12';
-  $('k-irr').textContent = v.lease ? '∞ (no outlay)' : (isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—');
-  $('k-m1').textContent = money(c.firstMonth);
-  $('k-m1-sub').textContent = 'Target: '+money(v.target)+' / month';
-  const ok = c.firstMonth >= v.target;
-  const badge = $('k-m1-badge');
+  $('k-roi').textContent = v.lease ? 'n/a (lease)' : (isFinite(c.roiT)?(c.roiT*100).toFixed(0)+'%':'—');
+  $('k-irr').textContent = v.lease&&c.capex===0 ? '∞ (no outlay)' : (isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—');
+  $('k-peak').textContent = money(c.peak);
+  $('k-net').textContent = money(c.net);
+  $('k-net-sub').textContent = 'Target: '+money(v.target)+' / month';
+  const ok = c.net >= v.target;
+  const badge = $('k-net-badge');
   badge.textContent = ok?'✓ Above target':'✗ Below target';
   badge.className = 'badge '+(ok?'ok':'bad');
 
-  // rail (dynamic to term)
+  // rail
   $('railLife').textContent = c.months;
-  let ticks = '<span>Month 0</span>';
-  for(let m=12;m<=c.months;m+=12) ticks += '<span>'+m+'</span>';
+  let ticks='<span>Month 0</span>';
+  for(let m=12;m<=c.months;m+=12) ticks+='<span>'+m+'</span>';
   $('railTicks').innerHTML = ticks;
-  const beM = v.lease ? 0 : (isFinite(be)?Math.min(be,c.months):c.months);
+  const beM = (v.lease&&c.capex===0)? 0 : (beShow? Math.min(beShow,c.months) : c.months);
   const p = Math.max(0,Math.min(100,beM/c.months*100));
   $('railTrack').style.setProperty('--be-pct',p+'%');
-  $('railMarker').style.left = p+'%';
-  $('railFlag').textContent = v.lease ? 'Lease — profitable from month 1' : (isFinite(be)?'Breakeven · month '+fmt2(be):'Beyond '+c.months+' months');
+  $('railMarker').style.left=p+'%';
+  $('railFlag').textContent = (v.lease&&c.capex===0)?'Lease — profitable once ramped':(beShow?'Payback · month '+beShow:'Beyond '+c.months+' months');
 
-  // term-aware section titles
   $('chartTitle').textContent = 'Cumulative cash position — '+c.term+' years';
+  cashChart(c);
+
+  // revenue by stream
+  const revRows = v.mix.filter(m=>m.n*m.price>0).map(m=>({name:m.name, v:m.n*m.price*v.clinics*(1-v.discount/100), i:m.i}))
+    .sort((a,b)=>b.v-a.v);
+  hBars($('revBars'), revRows, c.rev, r=>SC[r.i%7]);
+
+  // contribution table
+  $('curTh').textContent = currency;
+  let ph = `<tr><td>Revenue (after ${v.discount}% ${V.discountLabel.toLowerCase()})</td><td>${money(c.rev)}</td><td>100%</td></tr>`;
+  c.lines.forEach(l=>{ ph += `<tr><td>${l[0]}</td><td class="neg">(${fmt(Math.round(conv(l[1])))})</td><td>${(l[1]/Math.max(c.rev,1)*100).toFixed(1)}%</td></tr>`; });
+  ph += `<tr class="total profit"><td>Net contribution / month</td><td>${money(c.net)}</td><td>${(c.net/Math.max(c.rev,1)*100).toFixed(1)}%</td></tr>`;
+  $('plBody').innerHTML = ph;
+
+  // where the capital goes
+  const capRows = [];
+  if(!v.lease){
+    if(c.capexXP1>0) capRows.push({name:'XP1 — '+(v.xp1*v.clinics)+' unit(s), '+c.term+'-yr', v:c.capexXP1});
+    if(c.capexXS1>0) capRows.push({name:'XS1 — '+(v.xs1*v.clinics)+' unit(s), '+c.term+'-yr', v:c.capexXS1});
+  }
+  if(v.fitout>0) capRows.push({name:'Fit-out & installation works', v:v.fitout});
+  $('capitalCard').style.display = capRows.length? 'block':'none';
+  hBars($('capBars'), capRows, c.capex, ()=>'var(--gold)');
+
+  tornado(v, c);
+
+  // marginal gains
+  const marg = v.mix.filter(m=>m.price>0).map(m=>({
+    name:m.name,
+    v: m.price*(1-v.discount/100)*(1-v.incentive/100-v.cards/100) - m.hrs*v.consum,
+    i:m.i
+  })).sort((a,b)=>b.v-a.v);
+  hBars($('marginBars'), marg, 0, r=>SC[r.i%7]);
+
+  // buy vs lease
+  const cb = compute(v,false), cl = compute(v,true);
   $('blTitle').textContent = 'Purchase vs. lease — '+c.term+'-year comparison';
-
-  // P&L table
-  const insur = v.insurance/100;
-  const rows = [
-    [V.label+' revenue with OxeFit XP1/XS1', c.revSession, c.revMonth, c.revYear1],
-    ['Staffing & '+V.unit.toLowerCase()+' cost ('+v.therapists+' '+V.staffPlural.toLowerCase()+')', -c.costSession, -c.costMonth, -c.costMonth*12],
-    [V.overhead+' ('+v.insurance+'%)', -(c.marginSession*insur), -(c.marginMonth*insur), -(c.marginMonth*insur*12*c.y1Factor)],
+  const bl = [
+    ['Upfront investment', money(cb.capex), money(v.fitout)],
+    ['Monthly equipment cost', money(cb.amc), money(v.leasepm*v.clinics)],
+    ['Monthly net at maturity', money(cb.net), money(cl.net)],
+    ['Cash payback', cb.be?'Month '+cb.be:'Beyond term', cl.be?'Month '+cl.be:(cl.capex>0?'Beyond term':'Month 1')],
+    ['Peak capital at risk', money(cb.peak), money(cl.peak)],
+    ['End-of-term cash position', money(cb.endCash), money(cl.endCash)],
+    ['IRR (annual)', isFinite(cb.irr)?(cb.irr*100).toFixed(0)+'%':'—', cl.capex>0&&isFinite(cl.irr)?(cl.irr*100).toFixed(0)+'%':'∞'],
   ];
-  if(v.lease) rows.push(['Equipment lease', -(c.sessMonth?c.leaseMonth/c.sessMonth:0), -c.leaseMonth, -c.leaseYear]);
-  if(v.power && c.energyMonth) rows.push(['Electricity ('+fmt2(c.loadKW)+' kW load, '+v.ophours+' hrs/day)', -(c.sessMonth?c.energyMonth/c.sessMonth:0), -c.energyMonth, -(c.energyYear*c.y1Factor)]);
-  if(v.opexsub) rows.push(['Subscription & warranty', -(c.sessMonth?(c.opexSubYear/12)/c.sessMonth:0), -c.opexSubYear/12, -c.opexSubYear]);
-  if(v.oxelead) rows.push(['OxeLead licenses ('+c.licenses+' × AED 15,826)', -(c.sessYear?c.oxeleadYear/c.sessYear:0), -c.oxeleadYear/12, -c.oxeleadYear]);
-  let html = rows.map(r=>{
-    const cells = r.slice(1).map(x=>`<td class="${x<0?'neg':''}">${x<0?'('+ (Math.abs(conv(x))<100?fmt2(Math.abs(x)):fmt(Math.abs(x))).replace('AED ','') +')':(Math.abs(conv(x))<100?money2(x):money(x))}</td>`).join('');
-    return `<tr><td>${r[0]}</td>${cells}</tr>`;
-  }).join('');
-  html += `<tr class="total profit"><td>Net profit</td><td>${money2(c.sessMonth?c.netProfitMonth/c.sessMonth:0)}</td><td>${money(c.netProfitMonth)}</td><td>${money(c.netProfitYear1)}</td></tr>`;
-  $('plBody').innerHTML = html;
+  $('blBody').innerHTML = bl.map(r=>`<tr><td>${r[0]}</td><td class="${!v.lease?'better':''}">${r[1]}</td><td class="${v.lease?'better':''}">${r[2]}</td></tr>`).join('');
 
-  // investment table
+  // investment summary
   const yrLbl = c.term+' yr';
+  document.querySelectorAll('.termY').forEach(el=>el.textContent=c.term);
   const inv = [];
   if(!v.lease){
     inv.push(['XP1 — '+(v.xp1*v.clinics)+' unit(s), '+yrLbl, c.capexXP1, 0]);
     inv.push(['XS1 — '+(v.xs1*v.clinics)+' unit(s), '+yrLbl, c.capexXS1, 0]);
-  } else {
-    inv.push(['Equipment lease — '+v.clinics+' '+V.units.toLowerCase()+' ('+yrLbl+')', 0, c.opexLease5]);
   }
-  inv.push(['Subscription & warranty ('+yrLbl+')', 0, c.opexSub5]);
-  inv.push(['Assigned '+V.staffPlural.toLowerCase()+' ('+yrLbl+')', 0, c.opexStaff5]);
-  inv.push([V.overhead+' ('+yrLbl+')', 0, c.opexInsur5]);
-  if(v.power && c.opexEnergy5) inv.push(['Electricity ('+yrLbl+')', 0, c.opexEnergy5]);
-  if(v.oxelead) inv.push(['OxeLead licenses ('+yrLbl+')', 0, c.opexOxe5]);
+  if(v.fitout>0) inv.push(['Fit-out & installation works', v.fitout, 0]);
+  c.lines.forEach(l=>inv.push([l[0]+' ('+yrLbl+')', 0, l[1]*12*c.term]));
   let ih = inv.map(r=>`<tr><td>${r[0]}</td><td>${r[1]?money(r[1]):'—'}</td><td>${r[2]?money(r[2]):'—'}</td></tr>`).join('');
-  ih += `<tr class="total"><td>Total CAPEX + OPEX (${yrLbl})</td><td>${money(v.lease?0:c.capex)}</td><td>${money(c.opex5)}</td></tr>`;
+  ih += `<tr class="total"><td>Total CAPEX + OPEX (${yrLbl})</td><td>${money(c.capex)}</td><td>${money(c.opexTermTotal)}</td></tr>`;
   $('invBody').innerHTML = ih;
-  document.querySelectorAll('.termY').forEach(el=>el.textContent=c.term);
 
-  // site, power & connectivity requirements
-  const nXP1 = v.xp1*v.clinics, nXS1 = v.xs1*v.clinics;
+  // site requirements
+  const nXP1=v.xp1*v.clinics, nXS1=v.xs1*v.clinics;
   const req = [
     ['Units selected', nXP1+' unit(s)', nXS1+' unit(s)'],
     ['Footprint per unit', '92" × 70" (2337 × 1778 mm)', '45.5" W × 80" D × 81.5" H (1156 × 2032 × 2070 mm), deck unfolded'],
@@ -777,133 +1015,58 @@ function render(){
   $('reqBody').innerHTML = req.map(r=>`<tr><td>${r[0]}</td><td style="text-align:left">${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join('')
     + `<tr class="total"><td>Combined connected load</td><td colspan="2" style="text-align:left">${fmt2(c.loadKW)} kW across ${v.clinics} ${V.units.toLowerCase()} — 230V / 50Hz supply</td></tr>`;
 
-  // buy vs lease comparison (always computed both ways)
-  const cb = calc(v,false), cl = calc(v,true);
-  const beB = v.rampOn && isFinite(cb.beMonth) ? cb.beMonth : cb.breakevenMonths;
-  const last = c.months-1;
-  const bl = [
-    ['Upfront investment', money(cb.capex), money(0)],
-    ['Monthly equipment cost', money(0), money(cl.leaseMonth||v.leasepm*v.clinics)],
-    ['Annual net profit (steady state)', money(cb.netProfitYear), money(cl.netProfitYear)],
-    ['Breakeven', isFinite(beB)?fmt2(beB)+' mo':'—', 'Month 1'],
-    [c.term+'-yr cumulative net (after investment)', money(cb.cumSeries[last]-cb.capex), money(cl.cumSeries[last])],
-  ];
-  $('colBuy').innerHTML = 'Purchase (CAPEX)';
-  $('colLease').innerHTML = 'Lease / subscription';
-  $('blBody').innerHTML = bl.map(r=>`<tr><td>${r[0]}</td><td class="${!v.lease?'better':''}">${r[1]}</td><td class="${v.lease?'better':''}">${r[2]}</td></tr>`).join('');
-
-  renderAB();
-  // print-only assumptions summary
+  // print summary
   const today = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const mixTxt = v.mix.filter(m=>m.n>0).map(m=>m.n+'× '+m.name.toLowerCase()).join(', ');
   $('printSummary').innerHTML =
     `<b>ROI Projection — ${V.label}</b> · Prepared ${today} · Currency: ${currency} · ${c.term}-year ${v.lease?'lease':'purchase'} model<br>`+
-    `Assumptions: ${v.clinics} ${V.units.toLowerCase()} · ${v.therapists} ${V.staffPlural.toLowerCase()} · ${v.patients} ${V.clientPlural.toLowerCase()}/day · ${v.days} days/mo · `+
-    `${money(v.rev)}/session · ${V.overhead.toLowerCase()} ${v.insurance}% · staffing ${money(v.staff)}/${V.staff}/mo · `+
-    `${v.xp1*v.clinics}× XP1 + ${v.xs1*v.clinics}× XS1${v.power?' · electricity '+money2(v.tariff)+'/kWh, '+v.ophours+' hrs/day':''}${v.oxelead?' · OxeLead included':''}${v.rampOn?' · ramp-up '+v.ramp+' mo':''}`;
+    `Mix (per ${V.unit.toLowerCase()}/mo): ${mixTxt}<br>`+
+    `Ops: ${v.clinics} ${V.units.toLowerCase()} · ${v.days} days/mo · ${v.opHours}h open (−${v.deadHours}h dead) · ${v.discount}% ${V.discountLabel.toLowerCase()} · `+
+    `${c.fte} FTE @ ${money(v.salary)} +${v.statutory}% · premises ${money(v.premises)} · mkt ${money(v.mkt)} · `+
+    `${nXP1}× XP1 + ${nXS1}× XS1${v.power?' · elec '+money2(v.tariff)+'/kWh':''}${v.oxelead?' · OxeLead incl.':''}${v.rampOn?' · ramp '+v.ramp+' mo':''} · utilization ${(c.util*100).toFixed(0)}%`;
 
-  drawChart(c, v);
+  renderAB();
 }
 
-/* ================= SCENARIO A/B ================= */
+/* ================= SCENARIOS ================= */
 function snapshot(){
-  const v = readInputs(), c = calc(v);
+  const v = readState(), c = compute(v);
   const V = VERTICALS[v.vertical];
-  const be = v.rampOn && isFinite(c.beMonth)?c.beMonth:c.breakevenMonths;
-  const last = c.months-1;
   return {
-    desc:`${V.label} · ${v.clinics} ${V.units.toLowerCase()} · ${v.therapists} ${V.staffPlural.toLowerCase()} · ${c.term}-yr ${v.lease?'lease':'purchase'}`,
-    rev:money(v.rev), sess:fmt(c.sessYear)+' / yr',
-    np:money(c.netProfitYear), inv:v.lease?'Lease '+money(v.leasepm*v.clinics)+'/mo':money(c.capex),
-    roi1:v.lease?'n/a':(isFinite(c.roi1)?(c.roi1*100).toFixed(0)+'%':'—'),
-    be:v.lease?'Month 1':(isFinite(be)?fmt2(be)+' mo':'—'),
-    irr:v.lease?'∞':(isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—'),
-    energy:money(c.energyYear)+' / yr',
-    net5:money(c.cumSeries[last]-c.capex)
+    desc:`${V.label} · ${v.clinics} ${V.units.toLowerCase()} · ${c.term}-yr ${v.lease?'lease':'purchase'}`,
+    rev:money(c.rev)+' /mo', util:(c.util*100).toFixed(0)+'%', net:money(c.net)+' /mo',
+    inv:v.lease?'Lease '+money(v.leasepm*v.clinics)+'/mo':money(c.capex),
+    be:c.be?'Month '+c.be:(c.capex>0?'Beyond term':'Month 1'),
+    peak:money(c.peak),
+    irr:(v.lease&&c.capex===0)?'∞':(isFinite(c.irr)?(c.irr*100).toFixed(0)+'%':'—'),
+    end:money(c.endCash)
   };
 }
 function renderAB(){
   if(!scenA && !scenB){ $('abCard').style.display='none'; $('clearAB').style.display='none'; return; }
   $('abCard').style.display='block'; $('clearAB').style.display='inline-block';
-  const rows = [['Setup','desc'],['Revenue / session','rev'],['Sessions / year','sess'],['Annual net profit','np'],['Investment','inv'],['1-yr ROI','roi1'],['Breakeven','be'],['IRR','irr'],['Electricity cost','energy'],['End-of-term net position','net5']];
-  $('abBody').innerHTML = rows.map(([label,k])=>
-    `<tr><td>${label}</td><td>${scenA?scenA[k]:'<i>not saved</i>'}</td><td>${scenB?scenB[k]:'<i>not saved</i>'}</td></tr>`).join('');
+  const rows=[['Setup','desc'],['Revenue at maturity','rev'],['Utilization','util'],['Monthly net','net'],['Investment','inv'],['Cash payback','be'],['Peak capital at risk','peak'],['IRR','irr'],['End-of-term cash','end']];
+  $('abBody').innerHTML = rows.map(([l,k])=>`<tr><td>${l}</td><td>${scenA?scenA[k]:'<i>not saved</i>'}</td><td>${scenB?scenB[k]:'<i>not saved</i>'}</td></tr>`).join('');
 }
 
-/* ================= CHART ================= */
-function drawChart(c, v){
-  const cv = $('chart'); if(!cv.clientWidth) return;
-  const dpr = window.devicePixelRatio||1, W=cv.clientWidth, H=300;
-  cv.width=W*dpr; cv.height=H*dpr;
-  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-  const padL=74,padR=16,padT=14,padB=30;
-  const N = c.months;
-  const data = c.cumSeries.map(conv);
-  const cap = conv(c.capex);
-  const maxY = Math.max(cap*1.1, ...data, 1);
-  const x = m => padL+(m/(N-1))*(W-padL-padR);
-  const y = val => padT+(1-val/maxY)*(H-padT-padB);
-  ctx.strokeStyle='#EAF0F2'; ctx.lineWidth=1; ctx.fillStyle='#8696A3';
-  ctx.font='11px "IBM Plex Sans",sans-serif'; ctx.textAlign='right';
-  for(let i=0;i<=4;i++){
-    const val=maxY*i/4, yy=y(val);
-    ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(W-padR,yy); ctx.stroke();
-    ctx.fillText(val>=1e6?(val/1e6).toFixed(1)+'M':fmt(Math.round(val/1000))+'k', padL-8, yy+4);
-  }
-  ctx.textAlign='center';
-  for(let m=0;m<=N;m+=12) ctx.fillText('M'+m, x(Math.min(m,N-1)), H-8);
-  if(cap>0){
-    ctx.strokeStyle='#D9A441'; ctx.lineWidth=2; ctx.setLineDash([7,5]);
-    ctx.beginPath(); ctx.moveTo(padL,y(cap)); ctx.lineTo(W-padR,y(cap)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#A8771F'; ctx.textAlign='left';
-    ctx.fillText('Investment '+money(c.capex), padL+6, Math.max(y(cap)-7,12));
-  }
-  const grad = ctx.createLinearGradient(0,padT,0,H-padB);
-  grad.addColorStop(0,'rgba(15,163,144,.22)'); grad.addColorStop(1,'rgba(15,163,144,.02)');
-  ctx.beginPath(); ctx.moveTo(x(0),y(Math.max(Math.min(data[0],maxY),0)));
-  data.forEach((d,m)=>ctx.lineTo(x(m),y(Math.max(Math.min(d,maxY),0))));
-  ctx.lineTo(x(N-1),y(0)); ctx.lineTo(x(0),y(0)); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
-  ctx.beginPath();
-  data.forEach((d,m)=>m===0?ctx.moveTo(x(m),y(Math.max(Math.min(d,maxY),0))):ctx.lineTo(x(m),y(Math.max(Math.min(d,maxY),0))));
-  ctx.strokeStyle='#0FA390'; ctx.lineWidth=2.5; ctx.stroke();
-  if(!v.lease && isFinite(c.beMonth)){
-    const bx=x(c.beMonth-1), by=y(Math.min(data[c.beMonth-1],maxY));
-    ctx.beginPath(); ctx.arc(bx,by,5.5,0,Math.PI*2);
-    ctx.fillStyle='#0D1B2A'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
-  }
-}
-
-/* ================= LEAD GATE ================= */
-let leadInfo = null;
+/* ================= LEAD GATE (dormant) ================= */
 $('leadForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const name=$('leadName').value.trim(), email=$('leadEmail').value.trim();
-  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if(!name || !okEmail){ $('gateErr').classList.add('show'); return; }
+  if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('gateErr').classList.add('show'); return; }
   $('gateErr').classList.remove('show');
-  leadInfo = {name, email, company:$('leadCompany').value.trim(), phone:$('leadPhone').value.trim()};
-  // unlock immediately — never hold the user hostage to network
   $('gate').style.display='none';
   $('results').classList.remove('gate-blur');
   render();
-  // send to Core Velocity (FormSubmit relay). Fails silently if offline.
-  const v = readInputs();
-  const payload = {
-    ...leadInfo,
-    business_type: VERTICALS[vertical].label,
-    investment_term: term+' years',
-    inputs_summary: `${v.clinics} facilities, ${v.therapists} staff, ${v.patients} clients/day, rev/session ${v.rev}, ${v.lease?'LEASE':'PURCHASE'}, ${term}-yr term`,
-    _subject: 'New ROI Calculator Lead — '+name,
-    _template: 'table', _captcha: 'false'
-  };
+  const v = readState();
   try{
-    await fetch('https://formsubmit.co/ajax/info@core-velocity.com', {
-      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(payload)
-    });
-  }catch(err){
-    // offline / blocked: offer mailto fallback quietly in console
-    console.warn('Lead relay unavailable; consider mailto fallback', err);
-  }
+    await fetch('https://formsubmit.co/ajax/info@core-velocity.com',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,company:$('leadCompany').value.trim(),phone:$('leadPhone').value.trim(),
+        business_type:VERTICALS[vertical].label, investment_term:term+' years',
+        inputs_summary:`${v.clinics} facilities, util mix ${v.mix.filter(m=>m.n>0).length} streams, ${v.lease?'LEASE':'PURCHASE'}, ${term}-yr`,
+        _subject:'New ROI Calculator Lead — '+name,_template:'table',_captcha:'false'})});
+  }catch(err){ console.warn('Lead relay unavailable', err); }
 });
 
 /* ================= EVENTS ================= */
@@ -911,15 +1074,19 @@ ids.forEach(id=>$(id).addEventListener('input',()=>{clearChips();render();}));
 $('oxelead').addEventListener('change',render);
 $('powerToggle').addEventListener('change',()=>{$('powerFields').style.display=$('powerToggle').checked?'block':'none';render();});
 $('rampToggle').addEventListener('change',()=>{$('rampField').style.display=$('rampToggle').checked?'block':'none';render();});
-function clearChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));}
+function clearChips(){document.querySelectorAll('.chip').forEach(ch=>ch.classList.remove('active'));}
 document.querySelectorAll('.chip').forEach(chip=>{
   chip.addEventListener('click',()=>{
     clearChips(); chip.classList.add('active');
-    const p = VERTICALS[vertical].presets[chip.dataset.preset];
-    Object.entries(p).forEach(([k,val])=>{
-      if(k==='rampOn'){$('rampToggle').checked=val;$('rampField').style.display=val?'block':'none';}
-      else if($(k)) $(k).value=val;
+    const p = PRESETS[chip.dataset.preset];
+    const V = VERTICALS[vertical];
+    V.streams.forEach(s=>{
+      $('n_'+s.k).value = Math.round(s.n*p.vol);
+      const aedPrice = s.price*p.price;
+      $('p_'+s.k).value = currency==='USD'? +(aedPrice/USD_RATE).toFixed(2) : Math.round(aedPrice);
     });
+    $('rampToggle').checked = p.rampOn; $('rampField').style.display = p.rampOn?'block':'none';
+    $('ramp').value = p.ramp;
     render();
   });
 });
@@ -936,23 +1103,30 @@ $('segLease').addEventListener('click',()=>{lease=true;$('segLease').classList.a
 $('seg3').addEventListener('click',()=>{term=3;$('seg3').classList.add('active');$('seg5').classList.remove('active');$('price3').style.display='block';$('price5').style.display='none';render();});
 $('seg5').addEventListener('click',()=>{term=5;$('seg5').classList.add('active');$('seg3').classList.remove('active');$('price5').style.display='block';$('price3').style.display='none';render();});
 $('currencyBtn').addEventListener('click',()=>{
-  // capture current field values as canonical AED before switching
+  const allMoney = [...MONEY_IDS, ...streamMoneyIds()];
   const aedVals = {};
-  MONEY_IDS.forEach(id=>{
-    let val = parseFloat($(id).value) || 0;
+  allMoney.forEach(id=>{
+    let val = parseFloat($(id).value)||0;
     if(currency==='USD') val *= USD_RATE;
-    aedVals[id] = val;
+    aedVals[id]=val;
   });
   currency = currency==='AED'?'USD':'AED';
   $('currencyBtn').textContent = currency==='AED'?'AED → USD':'USD → AED';
-  // rewrite fields (incl. CAPEX prices) in the newly selected currency
-  MONEY_IDS.forEach(id=>setMoneyField(id, aedVals[id]));
+  allMoney.forEach(id=>{
+    $(id).value = currency==='USD'? +(aedVals[id]/USD_RATE).toFixed(id==='tariff'?3:2) : +aedVals[id].toFixed(2);
+  });
   render();
 });
 $('saveA').addEventListener('click',()=>{scenA=snapshot();renderAB();});
 $('saveB').addEventListener('click',()=>{scenB=snapshot();renderAB();});
 $('clearAB').addEventListener('click',()=>{scenA=null;scenB=null;renderAB();});
-$('resetBtn').addEventListener('click',()=>{loadDefaults();lease=false;term=3;$('segBuy').classList.add('active');$('segLease').classList.remove('active');$('leaseField').style.display='none';$('seg3').classList.add('active');$('seg5').classList.remove('active');$('price3').style.display='block';$('price5').style.display='none';render();});
+$('resetBtn').addEventListener('click',()=>{
+  lease=false;term=3;
+  $('segBuy').classList.add('active');$('segLease').classList.remove('active');$('leaseField').style.display='none';
+  $('seg3').classList.add('active');$('seg5').classList.remove('active');
+  $('price3').style.display='block';$('price5').style.display='none';
+  loadDefaults();render();
+});
 window.addEventListener('resize',()=>render());
 
 applyVertical(); loadDefaults(); render();
