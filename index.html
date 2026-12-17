@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -247,6 +246,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
       <button class="vtab" data-v="longevity" role="tab"><span class="vicon">∞</span>Longevity Center</button>
       <button class="vtab" data-v="gym" role="tab"><span class="vicon">▲</span>Premium Gym</button>
       <button class="vtab" data-v="hospital" role="tab"><span class="vicon">✚</span>Hospital / Physio Dept</button>
+      <button class="vtab" data-v="pilates" role="tab"><span class="vicon">◎</span>Pilates Studio &amp; Club</button>
     </nav>
   </div>
 </header>
@@ -305,6 +305,11 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
             <label for="deadHours"><span class="lt">Dead hrs/day</span></label>
             <input type="number" id="deadHours" min="0" max="12" step="1" value="2">
           </div>
+        </div>
+        <div class="field" id="classField" style="display:none">
+          <label for="classSize"><span class="lt">Average clients per group class</span> <span class="val" id="classSize-val"></span></label>
+          <input type="range" id="classSize" min="1" max="12" step="1" value="4">
+          <div class="hint" id="classHint"></div>
         </div>
         <div class="field">
           <label for="discount"><span class="lt"><span data-t="discountLabel">Payer discount / promo</span></span> <span class="val" id="discount-val"></span></label>
@@ -378,6 +383,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
             <input type="number" id="xs1" min="0" max="20" step="1" value="1">
           </div>
         </div>
+        <div class="hint" id="equipHint" style="display:none;padding:0 20px 6px"></div>
         <div id="price3">
           <div class="two-col">
             <div class="field"><label for="xp1price3"><span class="lt">XP1 — 3 yr / unit</span></label><input type="number" id="xp1price3" min="0" step="1000" value="300000"></div>
@@ -570,7 +576,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.72rem;color
 </div>
 
 <footer>
-  Figures are projections based on the parameters entered and OxeFit XP1/XS1 equipment pricing. This tool is for business planning discussion and does not constitute a financial guarantee, offer, or financial advice.
+  Figures are projections based on the parameters entered and OxeFit XP1/XS1 equipment pricing. This tool is for business planning discussion and does not constitute a financial guarantee, offer, or financial advice. · v1.4
 </footer>
 
 <script>
@@ -650,6 +656,25 @@ const VERTICALS = {
       {k:'refer', name:'Physician-referred assessments',hrs:1,    n:25,  price:900},
       {k:'sports',name:'Sports medicine programs',      hrs:3,    n:10,  price:2500}
     ]
+  },
+  /* hrs = machine-hours per client (50-min class + 10-min turnover = 1 hr).
+     grp = clients sharing one instructor: a number, or 'class' to follow the class-size slider. Omitted = 1:1.
+     own = defaults for shared fields the other tabs don't set; their values are put back on leaving this tab. */
+  pilates:{
+    label:'Pilates Studio & Club', unit:'Studio', units:'Studios', staff:'instructor', staffCap:'Instructor', staffPlural:'Instructors',
+    discountLabel:'Intro offers / promotions', discountHint:'Average discount off rack pricing \u2014 trial classes, launch offers, corporate rates.',
+    equipHint:'Pilates classes need the XS1 PEAK / PEAK+ package (Pilates kit included). Check that the unit price below matches.',
+    sub:'Model your Pilates studio or club\u2019s memberships, group classes and private sessions against machine and instructor capacity \u2014 payback, IRR and peak capital, live.',
+    defaults:{discount:5, premises:25000, mkt:10000, cards:2, target:40000, xp1:0, xs1:6},
+    own:{salary:10000, opHours:13, deadHours:3, sessFte:5, classSize:4},
+    streams:[
+      {k:'unl',   name:'Unlimited memberships (monthly, ~9 visits)', hrs:9, n:40, price:1300, grp:'class'},
+      {k:'pack',  name:'Class-pack visits (per head)',  hrs:1,  n:240, price:130, grp:'class'},
+      {k:'drop',  name:'Drop-in classes (per head)',    hrs:1,  n:60,  price:150, grp:'class'},
+      {k:'duo',   name:'Semi-private duo (per head)',   hrs:1,  n:40,  price:230, grp:2},
+      {k:'priv',  name:'Private 1:1 sessions',          hrs:1,  n:50,  price:400},
+      {k:'corp',  name:'Corporate / club partner contracts', hrs:30, n:1, price:4000, grp:'class'}
+    ]
   }
 };
 let vertical = 'rehab';
@@ -663,7 +688,7 @@ const PRESETS = {
 /* ================= STATE ================= */
 const ids = ['clinics','days','opHours','deadHours','discount','salary','mgr','statutory','sessFte','incentive',
   'premises','mkt','software','insurancem','admin','training','consum','cards','xp1','xs1',
-  'xp1price','xs1price','xp1price3','xs1price3','fitout','amcPct','tariff','ophours2','ramp','target'];
+  'xp1price','xs1price','xp1price3','xs1price3','fitout','amcPct','tariff','ophours2','ramp','target','classSize'];
 let term = 3, scenA = null, scenB = null;
 
 function buildMixRows(){
@@ -720,15 +745,19 @@ function compute(v){
   c.rev  = c.rack*(1-disc);
   c.hours = v.mix.reduce((a,m)=>a+m.n*m.hrs,0) * v.clinics;
   c.stations = (v.xp1+v.xs1)*v.clinics;
+  // instructor hours: group streams share one instructor; a class can't exceed the machines in the room
+  c.classSize = Math.max(1, Math.min(v.classSize, v.xp1+v.xs1));
+  const grpOf = m => m.grp==='class' ? c.classSize : (m.grp||1);
+  c.staffHours = v.mix.reduce((a,m)=>a+m.n*m.hrs/grpOf(m),0) * v.clinics;
   c.sellable = Math.max(1, v.opHours - v.deadHours);
   c.capacity = c.stations * c.sellable * v.days;
   c.util = c.capacity>0 ? c.hours/c.capacity : 0;
 
   // staffing: FTE from delivered hours
   const fteFor = hrs => Math.max(1, Math.ceil(hrs/Math.max(1,v.sessFte*v.days)));
-  c.fte = fteFor(c.hours);
+  c.fte = fteFor(c.staffHours);
   const staffFor = hrs => (v.salary*fteFor(hrs) + v.mgr) * stat;
-  c.staffCost = staffFor(c.hours);
+  c.staffCost = staffFor(c.staffHours);
 
   // equipment & capital
   const xp1U = T===3? v.xp1price3 : v.xp1price;
@@ -771,7 +800,7 @@ function compute(v){
   for(let m=0;m<MONTHS;m++){
     const u = v.rampOn ? Math.min(1,(m+1)/Math.max(1,v.ramp)) : 1;
     const r = c.rev*u;
-    const s = staffFor(c.hours*Math.max(0.55,u));
+    const s = staffFor(c.staffHours*Math.max(0.55,u));
     const o = s + v.premises + c.elec*Math.max(0.45,u) + c.amc + v.software + v.insurancem
             + v.admin + v.training + v.mkt*(m<6?1.4:1)
             + r*(inc+cardp) + c.consumables*u + (c.oxeleadYear/12);
@@ -798,6 +827,20 @@ function compute(v){
 }
 
 /* ================= TERMINOLOGY ================= */
+const hasClasses = V => V.streams.some(s=>s.grp==='class');
+let parked = null; // shared-field values (AED) to put back when leaving a tab that has its own
+function swapOwnFields(){
+  if(parked){ Object.entries(parked).forEach(([k,val])=>setField(k,val)); parked = null; }
+  const own = VERTICALS[vertical].own;
+  if(own){
+    parked = {};
+    Object.keys(own).forEach(k=>{
+      const val = parseFloat($(k).value)||0;
+      parked[k] = currency==='USD' && MONEY_IDS.includes(k) ? val*USD_RATE : val;
+    });
+  }
+}
+function setField(k,val){ if(MONEY_IDS.includes(k)) setMoneyField(k,val); else $(k).value = val; }
 function applyVertical(){
   const V = VERTICALS[vertical];
   document.querySelectorAll('[data-t]').forEach(el=>{
@@ -807,14 +850,14 @@ function applyVertical(){
   });
   $('headerSub').textContent = V.sub;
   $('discountHint').textContent = V.discountHint;
+  $('classField').style.display = hasClasses(V) ? 'block' : 'none';
+  $('equipHint').style.display = V.equipHint ? 'block' : 'none';
+  $('equipHint').textContent = V.equipHint || '';
   $('plTitle').textContent = 'Monthly contribution at maturity — '+V.label;
 }
 function loadDefaults(){
   const V = VERTICALS[vertical];
-  Object.entries(V.defaults).forEach(([k,val])=>{
-    if(!$(k)) return;
-    if(MONEY_IDS.includes(k)) setMoneyField(k,val); else $(k).value = val;
-  });
+  Object.entries({...V.defaults, ...V.own}).forEach(([k,val])=>{ if($(k)) setField(k,val); });
   buildMixRows();
   $('oxelead').checked=false; $('rampToggle').checked=true; $('rampField').style.display='block';
   $('ramp').value = 4;
@@ -932,6 +975,12 @@ function render(){
   $('incentive-val').textContent = v.incentive+'%';
   $('ramp-val').textContent = v.ramp+' months';
 
+  const machines = v.xp1+v.xs1;
+  $('classSize-val').textContent = c.classSize+(c.classSize===1?' client':' clients');
+  $('classHint').textContent = v.classSize>machines
+    ? 'Limited to the '+machines+' machine(s) in each studio. Add units to run bigger classes.'
+    : 'One instructor teaches the whole class, so fuller classes lower staff cost per client.';
+
   // capacity check
   $('d-hours').textContent = fmt(c.hours);
   $('d-cap').textContent = fmt(c.capacity);
@@ -1036,7 +1085,7 @@ function render(){
     `<b>ROI Projection — ${V.label}</b> · Prepared ${today} · Currency: ${currency} · ${c.term}-year purchase model<br>`+
     `Mix (per ${V.unit.toLowerCase()}/mo): ${mixTxt}<br>`+
     `Ops: ${v.clinics} ${V.units.toLowerCase()} · ${v.days} days/mo · ${v.opHours}h open (−${v.deadHours}h dead) · ${v.discount}% ${V.discountLabel.toLowerCase()} · `+
-    `${c.fte} FTE @ ${money(v.salary)} +${v.statutory}% · premises ${money(v.premises)} · mkt ${money(v.mkt)} · `+
+    `${hasClasses(V)?c.classSize+' clients/class · ':''}${c.fte} FTE @ ${money(v.salary)} +${v.statutory}% · premises ${money(v.premises)} · mkt ${money(v.mkt)} · `+
     `${nXP1}× XP1 + ${nXS1}× XS1${v.power?' · elec '+money2(v.tariff)+'/kWh':''}${v.oxelead?' · OxeLead incl.':''}${v.rampOn?' · ramp '+v.ramp+' mo':''} · utilization ${(c.util*100).toFixed(0)}%`;
 
   renderAB();
@@ -1109,7 +1158,7 @@ document.querySelectorAll('.vtab').forEach(tab=>{
     document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));
     tab.classList.add('active');
     vertical = tab.dataset.v;
-    applyVertical(); loadDefaults(); render();
+    swapOwnFields(); applyVertical(); loadDefaults(); render();
   });
 });
 $('seg3').addEventListener('click',()=>{term=3;$('seg3').classList.add('active');$('seg5').classList.remove('active');$('price3').style.display='block';$('price5').style.display='none';render();});
